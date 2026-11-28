@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>برق إكسبريس في دكرنس</title>
+  <title>برق إكسبريس</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#ff6b00" />
   <style>
@@ -282,17 +282,17 @@
   <header>
     <div class="header-top">
       <div>
-        <h1 class="brand-title">⚡ برق إكسبريس في دكرنس</h1>
-        <div class="brand-sub">توصيل سريع داخل دكرنس والقرى المجاورة</div>
+        <h1 class="brand-title">⚡ برق إكسبريس</h1>
+        <div class="brand-sub">توصيل في دكرنس 20 جنيه وخارجها 3 جنيه لكل كيلو</div>
       </div>
       <select id="areaSelect" onchange="updateArea()">
-        <option value="مدينة دكرنس" data-outside="false" data-km="0">مدينة دكرنس</option>
+        <option value="دكرنس" data-outside="false" data-km="0">دكرنس</option>
+        <option value="خارج دكرنس" data-outside="true" data-km="1">خارج دكرنس</option>
         <option value="ميت طريف" data-outside="true" data-km="3">ميت طريف</option>
         <option value="دموه" data-outside="true" data-km="4">دموه</option>
         <option value="ميت سويد" data-outside="true" data-km="5">ميت سويد</option>
         <option value="نجير" data-outside="true" data-km="6">نجير</option>
         <option value="محلة دمنة" data-outside="true" data-km="8">محلة دمنة</option>
-        <option value="منطقة أخرى خارج دكرنس" data-outside="true" data-km="5">خارج دكرنس</option>
       </select>
     </div>
   </header>
@@ -300,12 +300,12 @@
   <div class="container">
     <div class="card">
       <div class="delivery-banner">
-        <div id="areaText" style="font-weight: bold; font-size: 14px;">التوصيل إلى: مدينة دكرنس</div>
+        <div id="areaText" style="font-weight: bold; font-size: 14px;">التوصيل إلى: دكرنس</div>
         <div class="fee-pill" id="feeText">التوصيل: 20 جنيه</div>
       </div>
       <div class="km-box" id="kmBox">
-        <label for="kmInput" style="margin-top: 0;">المسافة خارج دكرنس (كم) — 3 جنيه لكل كم:</label>
-        <input id="kmInput" type="number" min="1" step="0.5" value="3" oninput="recalculateFee()" />
+        <label for="kmInput" style="margin-top: 0;">المسافة خارج دكرنس (كم) — 3 جنيه لكل كيلو:</label>
+        <input id="kmInput" type="number" min="1" step="0.5" value="1" oninput="recalculateFee()" />
       </div>
     </div>
 
@@ -335,7 +335,7 @@
       </div>
 
       <div class="card">
-        <div class="section-heading">الأكثر طلباً في دكرنس</div>
+        <div class="section-heading">الأكثر طلباً في برق إكسبريس</div>
         <div id="popularStoresList"></div>
       </div>
     </div>
@@ -396,7 +396,7 @@
       },
       {
         id: 2,
-        name: "كشري التحرير - دكرنس",
+        name: "كشري التحرير",
         category: "مطاعم",
         eta: "20 - 30 دقيقة",
         products: [
@@ -422,4 +422,191 @@
         products: [
           { name: "كرتونة بيض", price: 165 },
           { name: "لبن جهينة 1 لتر", price: 44 },
-          { name: "زيت طعام 1 لتر", price:
+          { name: "زيت طعام 1 لتر", price: 78 }
+        ]
+      },
+      {
+        id: 5,
+        name: "عطور البركة",
+        category: "عطور",
+        eta: "25 - 40 دقيقة",
+        products: [
+          { name: "زجاجة عطر شرقي 50 مل", price: 220 },
+          { name: "معطر جسم ومفارش", price: 95 }
+        ]
+      },
+      {
+        id: 6,
+        name: "دار العطور الحديثة",
+        category: "عطور",
+        eta: "25 - 40 دقيقة",
+        products: [
+          { name: "تركيب عطر خاص 100 مل", price: 280 },
+          { name: "مسك أبيض أصلي", price: 110 }
+        ]
+      }
+    ];
+
+    let currentStore = null;
+    let cart = []; // { name, price, qty }
+
+    function getCurrentPricing() {
+      const sel = document.getElementById("areaSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const isOutside = opt.getAttribute("data-outside") === "true";
+      const km = isOutside ? (parseFloat(document.getElementById("kmInput").value) || 0) : 0;
+      const totalFee = isOutside ? (BASE_FEE + km * PER_KM_RATE) : BASE_FEE;
+      return { areaName: opt.value, isOutside, km, totalFee };
+    }
+
+    function updateArea() {
+      const sel = document.getElementById("areaSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const isOutside = opt.getAttribute("data-outside") === "true";
+      const kmBox = document.getElementById("kmBox");
+      if (isOutside) {
+        kmBox.style.display = "block";
+        document.getElementById("kmInput").value = opt.getAttribute("data-km") || 1;
+      } else {
+        kmBox.style.display = "none";
+      }
+      recalculateFee();
+    }
+
+    function recalculateFee() {
+      const pricing = getCurrentPricing();
+      document.getElementById("areaText").textContent = "التوصيل إلى: " + pricing.areaName;
+      document.getElementById("feeText").textContent = pricing.isOutside
+        ? "التوصيل: " + pricing.totalFee + " ج (" + pricing.km + " كم × 3 ج)"
+        : "التوصيل: 20 ج داخل دكرنس";
+      renderCart();
+    }
+
+    function renderStoreCard(store) {
+      const div = document.createElement("div");
+      div.className = "store-item";
+      div.innerHTML = `
+        <div>
+          <strong>${store.name}</strong>
+          <div class="store-meta">${store.category} • وصول خلال ${store.eta}</div>
+        </div>
+        <span class="badge">${store.products.length} أصناف</span>
+      `;
+      div.onclick = () => openStore(store);
+      return div;
+    }
+
+    function renderPopularStores() {
+      const box = document.getElementById("popularStoresList");
+      box.innerHTML = "";
+      stores.slice(0, 4).forEach(s => box.appendChild(renderStoreCard(s)));
+    }
+
+    function selectCategory(cat) {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("productsSection").style.display = "none";
+      document.getElementById("orderBox").style.display = "none";
+      document.getElementById("storesSection").style.display = "block";
+      document.getElementById("storesSectionTitle").textContent = "قسم " + cat;
+
+      const listDiv = document.getElementById("storesList");
+      listDiv.innerHTML = "";
+      const filtered = stores.filter(s => s.category === cat);
+      filtered.forEach(store => listDiv.appendChild(renderStoreCard(store)));
+    }
+
+    function handleSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!q) {
+        backToHome();
+        return;
+      }
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("productsSection").style.display = "none";
+      document.getElementById("orderBox").style.display = "none";
+      document.getElementById("storesSection").style.display = "block";
+      document.getElementById("storesSectionTitle").textContent = "نتائج البحث عن: " + q;
+
+      const listDiv = document.getElementById("storesList");
+      listDiv.innerHTML = "";
+      const matched = stores.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        s.products.some(p => p.name.toLowerCase().includes(q))
+      );
+
+      if (matched.length === 0) {
+        listDiv.innerHTML = "<p style='color:#64748b;font-size:13px;'>لا توجد نتائج مطابقة حالياً.</p>";
+        return;
+      }
+      matched.forEach(store => listDiv.appendChild(renderStoreCard(store)));
+    }
+
+    function openStore(store) {
+      currentStore = store;
+      cart = [];
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("storesSection").style.display = "none";
+      document.getElementById("productsSection").style.display = "block";
+      document.getElementById("selectedStoreTitle").textContent = store.name;
+      document.getElementById("selectedStoreMeta").textContent = store.category + " • وصول خلال " + store.eta;
+      document.getElementById("orderBox").style.display = "block";
+      document.getElementById("orderTitle").textContent = "سلتك من " + store.name;
+      document.getElementById("resultBox").style.display = "none";
+
+      const prodDiv = document.getElementById("productsList");
+      prodDiv.innerHTML = "";
+
+      store.products.forEach((prod, idx) => {
+        const row = document.createElement("div");
+        row.className = "product-row";
+        row.innerHTML = `
+          <div>
+            <strong>${prod.name}</strong><br>
+            <span style="color:#ff6b00;font-weight:bold;font-size:13px;">${prod.price} جنيه</span>
+          </div>
+          <button class="add-prod-btn" onclick="addToCart(${idx})">+ أضف للسلة</button>
+        `;
+        prodDiv.appendChild(row);
+      });
+
+      renderCart();
+    }
+
+    function addToCart(prodIndex) {
+      const prod = currentStore.products[prodIndex];
+      const existing = cart.find(item => item.name === prod.name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: prod.name, price: prod.price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeQty(name, delta) {
+      const idx = cart.findIndex(item => item.name === name);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartDiv = document.getElementById("cartSummary");
+      if (!currentStore) {
+        cartDiv.innerHTML = "";
+        return;
+      }
+      const pricing = getCurrentPricing();
+      if (cart.length === 0) {
+        cartDiv.innerHTML = "<div class='cart-box'>اختر الأصناف من القائمة أو اكتب طلبك في الملاحظات.</div>";
+        return;
+      }
+
+      const itemsHtml = cart.map(item => `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>${item.name} — <strong>${item.price * item.qty} ج</strong></span>
+          <div class="qty-controls
