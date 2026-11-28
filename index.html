@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برق إكسبريس في دكرنس</title>
+  <style>
+    :root {
+      --primary: #ff6b00;
+      --primary-dark: #e05a00;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --soft-orange: #fff4ec;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 30px;
+    }
+    header {
+      background: linear-gradient(135deg, #ff7b1c, #e65100);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(230, 81, 0, 0.22);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      max-width: 640px;
+      margin: auto;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    header select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      font-weight: bold;
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      max-width: 150px;
+    }
+    .container {
+      padding: 14px;
+      max-width: 640px;
+      margin: auto;
+    }
+    .card {
+      background: var(--card);
+      padding: 15px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+    .delivery-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .fee-pill {
+      background: var(--soft-orange);
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 13px;
+      border: 1px solid #ffd5b8;
+    }
+    .km-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .section-heading {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cat-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: 0.15s ease;
+      text-align: center;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      border-color: var(--primary);
+      background: var(--soft-orange);
+      color: var(--primary-dark);
+    }
+    .cat-icon {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .store-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .store-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .store-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .badge {
+      background: var(--soft-orange);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .product-row:last-child {
+      border-bottom: none;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .add-prod-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .secondary-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 11px;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    input, textarea, .card select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .submit-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+    .cart-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .total-line {
+      color: var(--primary-dark);
+      font-weight: bold;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .result {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--soft-orange);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      display: none;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 class="brand-title">⚡ برق إكسبريس في دكرنس</h1>
+        <div class="brand-sub">توصيل سريع داخل دكرنس والقرى المجاورة</div>
+      </div>
+      <select id="areaSelect" onchange="updateArea()">
+        <option value="مدينة دكرنس" data-outside="false" data-km="0">مدينة دكرنس</option>
+        <option value="ميت طريف" data-outside="true" data-km="3">ميت طريف</option>
+        <option value="دموه" data-outside="true" data-km="4">دموه</option>
+        <option value="ميت سويد" data-outside="true" data-km="5">ميت سويد</option>
+        <option value="نجير" data-outside="true" data-km="6">نجير</option>
+        <option value="محلة دمنة" data-outside="true" data-km="8">محلة دمنة</option>
+        <option value="منطقة أخرى خارج دكرنس" data-outside="true" data-km="5">خارج دكرنس</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <div class="delivery-banner">
+        <div id="areaText" style="font-weight: bold; font-size: 14px;">التوصيل إلى: مدينة دكرنس</div>
+        <div class="fee-pill" id="feeText">التوصيل: 20 جنيه</div>
+      </div>
+      <div class="km-box" id="kmBox">
+        <label for="kmInput" style="margin-top: 0;">المسافة خارج دكرنس (كم) — 3 جنيه لكل كم:</label>
+        <input id="kmInput" type="number" min="1" step="0.5" value="3" oninput="recalculateFee()" />
+      </div>
+    </div>
+
+    <input
+      id="searchInput"
+      class="search-input"
+      type="text"
+      placeholder="ابحث عن مطعم، صيدلية، سوبر ماركت، عطر، أو منتج..."
+      oninput="handleSearch()"
+    />
+
+    <div id="homeView">
+      <div class="section-heading">الأقسام</div>
+      <div class="grid" id="categoriesGrid">
+        <button class="cat-btn" onclick="selectCategory('مطاعم')">
+          <span class="cat-icon">🍽️</span>مطاعم
+        </button>
+        <button class="cat-btn" onclick="selectCategory('صيدليات')">
+          <span class="cat-icon">💊</span>صيدليات
+        </button>
+        <button class="cat-btn" onclick="selectCategory('سوبر ماركت')">
+          <span class="cat-icon">🛒</span>سوبر ماركت
+        </button>
+        <button class="cat-btn" onclick="selectCategory('عطور')">
+          <span class="cat-icon">✨</span>عطور
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="section-heading">الأكثر طلباً في دكرنس</div>
+        <div id="popularStoresList"></div>
+      </div>
+    </div>
+
+    <div class="card" id="storesSection" style="display: none;">
+      <button class="secondary-btn" onclick="backToHome()">→ رجوع للرئيسية</button>
+      <h3 id="storesSectionTitle" style="margin: 4px 0 12px;">المتاجر</h3>
+      <div id="storesList"></div>
+    </div>
+
+    <div class="card" id="productsSection" style="display: none;">
+      <button class="secondary-btn" onclick="backToStores()">→ رجوع للمتاجر</button>
+      <h3 id="selectedStoreTitle" style="margin: 4px 0 4px;"></h3>
+      <div id="selectedStoreMeta" class="store-meta" style="margin-bottom: 10px;"></div>
+      <div id="productsList"></div>
+    </div>
+
+    <div class="card" id="orderBox" style="display: none;">
+      <h3 id="orderTitle" style="margin-top: 0;">سلة الطلب</h3>
+      <div id="cartSummary"></div>
+
+      <label for="phoneInput">رقم الهاتف للتواصل</label>
+      <input id="phoneInput" type="tel" placeholder="مثال: 010xxxxxxxx" />
+
+      <label for="landmarkInput">العنوان بالتفصيل / أقرب علامة مميزة</label>
+      <input id="landmarkInput" type="text" placeholder="مثال: شارع الجيش بجوار كذا" />
+
+      <label for="detailsInput">ملاحظات إضافية</label>
+      <textarea id="detailsInput" rows="2" placeholder="أي تعليمات للتوصيل أو تحضير الطلب..."></textarea>
+
+      <label for="paymentSelect">طريقة الدفع</label>
+      <select id="paymentSelect">
+        <option value="كاش عند الاستلام">كاش عند الاستلام</option>
+        <option value="فودافون كاش">فودافون كاش</option>
+        <option value="إنستاباي">إنستاباي</option>
+      </select>
+
+      <button class="submit-btn" onclick="confirmOrder()">إرسال الطلب الآن</button>
+      <div class="result" id="resultBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_FEE = 20;
+    const PER_KM_RATE = 3;
+
+    const stores = [
+      {
+        id: 1,
+        name: "مشويات دكرنس",
+        category: "مطاعم",
+        eta: "25 - 35 دقيقة",
+        products: [
+          { name: "نصف فرخة مشوية + أرز", price: 140 },
+          { name: "ساندوتش كفتة", price: 45 },
+          { name: "وجبة طرب مشوي", price: 160 }
+        ]
+      },
+      {
+        id: 2,
+        name: "كشري التحرير - دكرنس",
+        category: "مطاعم",
+        eta: "20 - 30 دقيقة",
+        products: [
+          { name: "علبة كشري كبير", price: 40 },
+          { name: "طاجن مكرونة لحمة", price: 55 }
+        ]
+      },
+      {
+        id: 3,
+        name: "صيدلية الشفاء",
+        category: "صيدليات",
+        eta: "15 - 25 دقيقة",
+        products: [
+          { name: "بنادول أدفانس", price: 42 },
+          { name: "فيتامين سي فوار", price: 35 }
+        ]
+      },
+      {
+        id: 4,
+        name: "سوبر ماركت الخير",
+        category: "سوبر ماركت",
+        eta: "20 - 30 دقيقة",
+        products: [
+          { name: "كرتونة بيض", price: 165 },
+          { name: "لبن جهينة 1 لتر", price: 44 },
+          { name: "زيت طعام 1 لتر", price: 78 }
+        ]
+      },
+      {
+        id: 5,
+        name: "عطور البركة - دكرنس",
+        category: "عطور",
+        eta: "25 - 40 دقيقة",
+        products: [
+          { name: "زجاجة عطر شرقي 50 مل", price: 220 },
+          { name: "معطر جسم ومفارش", price: 95 }
+        ]
+      },
+      {
+        id: 6,
+        name: "دار العطور الحديثة",
+        category: "عطور",
+        eta: "25 - 40 دقيقة",
+        products: [
+          { name: "تركيب عطر خاص 100 مل", price: 280 },
+          { name: "مسك أبيض أصلي", price: 110 }
+        ]
+      }
+    ];
+
+    let currentStore = null;
+    let cart = []; // { name, price, qty }
+
+    function getCurrentPricing() {
+      const sel = document.getElementById("areaSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const isOutside = opt.getAttribute("data-outside") === "true";
+      const km = isOutside ? (parseFloat(document.getElementById("kmInput").value) || 0) : 0;
+      const totalFee = isOutside ? (BASE_FEE + km * PER_KM_RATE) : BASE_FEE;
+      return { areaName: opt.value, isOutside, km, totalFee };
+    }
+
+    function updateArea() {
+      const sel = document.getElementById("areaSelect");
+      const opt = sel.options[sel.selectedIndex];
+      const isOutside = opt.getAttribute("data-outside") === "true";
+      const kmBox = document.getElementById("kmBox");
+      if (isOutside) {
+        kmBox.style.display = "block";
+        document.getElementById("kmInput").value = opt.getAttribute("data-km") || 3;
+      } else {
+        kmBox.style.display = "none";
+      }
+      recalculateFee();
+    }
+
+    function recalculateFee() {
+      const pricing = getCurrentPricing();
+      document.getElementById("areaText").textContent = "التوصيل إلى: " + pricing.areaName;
+      document.getElementById("feeText").textContent = pricing.isOutside
+        ? "التوصيل: " + pricing.totalFee + " ج (" + pricing.km + " كم)"
+        : "التوصيل: 20 ج (ثابت داخل دكرنس)";
+      renderCart();
+    }
+
+    function renderStoreCard(store) {
+      const div = document.createElement("div");
+      div.className = "store-item";
+      div.innerHTML = `
+        <div>
+          <strong>${store.name}</strong>
+          <div class="store-meta">${store.category} • وصول خلال ${store.eta}</div>
+        </div>
+        <span class="badge">${store.products.length} أصناف</span>
+      `;
+      div.onclick = () => openStore(store);
+      return div;
+    }
+
+    function renderPopularStores() {
+      const box = document.getElementById("popularStoresList");
+      box.innerHTML = "";
+      stores.slice(0, 4).forEach(s => box.appendChild(renderStoreCard(s)));
+    }
+
+    function selectCategory(cat) {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("productsSection").style.display = "none";
+      document.getElementById("orderBox").style.display = "none";
+      document.getElementById("storesSection").style.display = "block";
+      document.getElementById("storesSectionTitle").textContent = "قسم " + cat;
+
+      const listDiv = document.getElementById("storesList");
+      listDiv.innerHTML = "";
+      const filtered = stores.filter(s => s.category === cat);
+      filtered.forEach(store => listDiv.appendChild(renderStoreCard(store)));
+    }
+
+    function handleSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!q) {
+        backToHome();
+        return;
+      }
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("productsSection").style.display = "none";
+      document.getElementById("orderBox").style.display = "none";
+      document.getElementById("storesSection").style.display = "block";
+      document.getElementById("storesSectionTitle").textContent = "نتائج البحث عن: " + q;
+
+      const listDiv = document.getElementById("storesList");
+      listDiv.innerHTML = "";
+      const matched = stores.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        s.products.some(p => p.name.toLowerCase().includes(q))
+      );
+
+      if (matched.length === 0) {
+        listDiv.innerHTML = "<p style='color:#64748b;font-size:13px;'>لا توجد نتائج مطابقة حالياً.</p>";
+        return;
+      }
+      matched.forEach(store => listDiv.appendChild(renderStoreCard(store)));
+    }
+
+    function openStore(store) {
+      currentStore = store;
+      cart = [];
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("storesSection").style.display = "none";
+      document.getElementById("productsSection").style.display = "block";
+      document.getElementById("selectedStoreTitle").textContent = store.name;
+      document.getElementById("selectedStoreMeta").textContent = store.category + " • وصول خلال " + store.eta;
+      document.getElementById("orderBox").style.display = "block";
+      document.getElementById("orderTitle").textContent = "سلتك من " + store.name;
+      document.getElementById("resultBox").style.display = "none";
+
+      const prodDiv = document.getElementById("productsList");
+      prodDiv.innerHTML = "";
+
+      store.products.forEach((prod, idx) => {
+        const row = document.createElement("div");
+        row.className = "product-row";
+        row.innerHTML = `
+          <div>
+            <strong>${prod.name}</strong><br>
+            <span style="color:#ff6b00;font-weight:bold;font-size:13px;">${prod.price} جنيه</span>
+          </div>
+          <button class="add-prod-btn" onclick="addToCart(${idx})">+ أضف للسلة</button>
+        `;
+        prodDiv.appendChild(row);
+      });
+
+      renderCart();
+    }
+
+    function addToCart(prodIndex) {
+      const prod = currentStore.products[prodIndex];
+      const existing = cart.find(item => item.name === prod.name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: prod.name, price: prod.price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeQty(name, delta) {
+      const idx = cart.findIndex(item => item.name === name);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartDiv = document.getElementById("cartSummary");
+      if (!currentStore) {
+        cartDiv.innerHTML = "";
+        return;
+      }
+      const pricing = getCurrentPricing();
+      if (cart.length === 0) {
+        cartDiv.innerHTML = "<div class='cart-box'>اختر الأصناف من القائمة أو اكتب طلبك في الملاحظات.</div>";
+        return;
+      }
+
+      const itemsHtml = cart.map(item => `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span>${item.name} — <strong>${item.price * item.qty} ج</strong></span>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const itemsTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const grandTotal = itemsTotal + pricing.totalFee;
+
+      cartDiv.innerHTML = `
+        <div class="cart-box">
+          ${itemsHtml}
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:8px 0;" />
+          <div>المنتجات: <strong>${itemsTotal} جنيه</strong></div>
+          <div>التوصيل (${pricing.areaName}): <strong>${pricing.totalFee} جنيه</strong></div>
+          <div class="total-line">الإجمالي الكلي: ${grandTotal} جنيه</div>
+        </div>
+      `;
+    }
+
+    function backToHome() {
+      currentStore = null;
+      document.getElementById("storesSection").style.display = "none";
+      document.getElementById("productsSection").style.display = "none";
+      document.getElementById("orderBox").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
+    }
+
+    function backToStores() {
+      document.getElementById("productsSection").style.display = "none";
+      document.getElementById("orderBox").style.display = "none";
+      document.getElementById("storesSection").style.display = "block";
+    }
+
+    function confirmOrder() {
+      const phone = document.getElementById("phoneInput").value.trim();
+      const landmark = document.getElementById("landmarkInput").value.trim();
+      const details = document.getElementById("detailsInput").value.trim();
+      const payment = document.getElementById("paymentSelect").value;
+      const pricing = getCurrentPricing();
+
+      if (cart.length === 0 && !details) {
+        alert("من فضلك اختر منتجات من القائمة أو اكتب تفاصيل طلبك في الملاحظات");
+        return;
+      }
+      if (!phone) {
+        alert("من فضلك أدخل رقم الهاتف للتواصل معك");
+        return;
+      }
+
+      const itemsTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const grandTotal = itemsTotal + pricing.totalFee;
+      const orderCode = "BRQ-" + Math.floor(1000 + Math.random() * 9000);
+
+      const productsText = cart.length > 0
+        ? cart.map(i => `${i.name} (×${i.qty})`).join("، ") + ` — ${itemsTotal} جنيه`
+        : "طلب مخصص حسب الملاحظات";
+
+      const res = document.getElementById("resultBox");
+      res.style.display = "block";
+      res.innerHTML = `
+        <strong>✅ تم تأكيد طلبك — رقم الطلب: ${orderCode}</strong><br>
+        ${currentStore ? `المتجر: <strong>${currentStore.name}</strong><br>` : ""}
+        الأصناف: ${productsText}<br>
+        ${details ? `ملاحظات: ${details}<br>` : ""}
+        المنطقة: ${pricing.areaName}${pricing.isOutside ? ` (${pricing.km} كم)` : ""}<br>
+        العنوان / العلامة المميزة: ${landmark || "غير محددة"}<br>
+        رقم الهاتف: ${phone}<br>
+        طريقة الدفع: ${payment}<br>
+        سعر التوصيل: ${pricing.totalFee} جنيه<br>
+        <div class="total-line">الإجمالي المطلوب: ${grandTotal} جنيه</div>
+      `;
+    }
+
+    updateArea();
+    renderPopularStores();
+  </script>
+</body>
+</html>
