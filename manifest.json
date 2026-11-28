@@ -1,1 +1,25 @@
+{
+  "name": "برق إكسبريس في دكرنس",
+  "short_name": "برق إكسبريس",
+  "description": "توصيل سريع داخل دكرنس والقرى المجاورة: مطاعم، صيدليات، سوبر ماركت، وعطور",
+  "start_url": "/barqexpress/",
+  "scope": "/barqexpress/",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#ff6b00",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1046/1046784.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1046/1046784.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
 
