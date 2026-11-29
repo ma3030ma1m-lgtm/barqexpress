@@ -44,4 +44,431 @@
           class="px-3 py-2 text-sm rounded-xl border border-orange-200 bg-orange-50/40 focus:outline-none focus:ring-2 focus:ring-orange-500"
         />
         <button
-          id="
+          id="apply-vendor-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 transition cursor-pointer"
+        >
+          تحديث المتجر
+        </button>
+        <button
+          id="simulate-order-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-white border border-orange-300 text-orange-700 text-sm font-bold hover:bg-orange-50 transition cursor-pointer"
+        >
+          + طلب تجريبي
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- بطاقات الإحصائيات السريعة -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">بانتظار الموافقة</p>
+        <p id="stat-pending" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">قيد التجهيز</p>
+        <p id="stat-preparing" class="text-2xl font-extrabold text-orange-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">جاهز للكابتن</p>
+        <p id="stat-ready" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">إجمالي الطلبات</p>
+        <p id="stat-total" class="text-2xl font-extrabold text-gray-900 mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- شريط التبويبات -->
+    <div class="flex items-center justify-between flex-wrap gap-3 border-b border-orange-200 pb-3">
+      <div class="flex items-center gap-2">
+        <button
+          id="tab-orders"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-bold cursor-pointer"
+        >
+          الطلبات المباشرة
+        </button>
+        <button
+          id="tab-menu"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-white border border-orange-200 text-gray-700 text-sm font-bold hover:bg-orange-50 cursor-pointer"
+        >
+          إدارة المنيو
+        </button>
+      </div>
+      <span id="live-status-text" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+        ● متصل لحظياً بـ Firestore
+      </span>
+    </div>
+
+    <!-- قسم الطلبات المباشرة -->
+    <section id="orders-section" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-extrabold text-gray-900">
+          الطلبات الواردة لـ <span id="active-vendor-label" class="text-orange-600">مطعم البرق دكرنس</span>
+        </h2>
+        <div id="filter-buttons" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded-lg bg-orange-600 text-white font-bold cursor-pointer">الكل</button>
+          <button data-filter="pending_vendor" type="button" class="filter-btn px-3 py-1.5 rounded-lg bg-white border border-orange-200 text-gray-700 font-semibold cursor-pointer">جديد</button>
+          <button data-filter="preparing" type="button" class="filter-btn px-3 py-1.5 rounded-lg bg-white border border-orange-200 text-gray-700 font-semibold cursor-pointer">قيد التجهيز</button>
+          <button data-filter="ready_for_captain" type="button" class="filter-btn px-3 py-1.5 rounded-lg bg-white border border-orange-200 text-gray-700 font-semibold cursor-pointer">جاهز للكابتن</button>
+        </div>
+      </div>
+
+      <div id="vendor-orders-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="col-span-full p-8 text-center rounded-2xl border border-orange-200 bg-white text-gray-500">
+          جاري تحميل الطلبات من قاعدة البيانات...
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم إدارة المنيو -->
+    <section id="menu-section" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 space-y-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-gray-900">إضافة صنف جديد للمنيو</h2>
+        <form id="add-menu-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            id="menu-item-name"
+            type="text"
+            required
+            placeholder="اسم الصنف (مثال: وجبة شاورما)"
+            class="px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+          <input
+            id="menu-item-price"
+            type="number"
+            min="1"
+            required
+            placeholder="السعر بالجنيه (مثال: 120)"
+            class="px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2.5 rounded-xl bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 transition cursor-pointer"
+          >
+            إضافة الصنف
+          </button>
+        </form>
+      </div>
+
+      <div id="menu-items-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import {
+      createOrder,
+      listenToVendorOrders,
+      updateVendorOrderStatus
+    } from "./firebase-sync.js";
+
+    const DEFAULT_VENDOR_NAME = "مطعم البرق دكرنس";
+    let currentVendorName = DEFAULT_VENDOR_NAME;
+    let currentFilter = "all";
+    let latestOrders = [];
+    let unsubscribeOrders = null;
+
+    const vendorInput = document.getElementById("vendor-name-input");
+    const activeVendorLabel = document.getElementById("active-vendor-label");
+    const applyVendorBtn = document.getElementById("apply-vendor-btn");
+    const simulateOrderBtn = document.getElementById("simulate-order-btn");
+    const ordersContainer = document.getElementById("vendor-orders-container");
+    const liveStatusText = document.getElementById("live-status-text");
+
+    const tabOrders = document.getElementById("tab-orders");
+    const tabMenu = document.getElementById("tab-menu");
+    const ordersSection = document.getElementById("orders-section");
+    const menuSection = document.getElementById("menu-section");
+    const addMenuForm = document.getElementById("add-menu-form");
+    const menuItemsList = document.getElementById("menu-items-list");
+
+    let menuItems = [
+      { id: 1, name: "وجبة فراخ مقرمشة", price: 145, available: true },
+      { id: 2, name: "ساندويتش برجر دبل", price: 110, available: true },
+      { id: 3, name: "مكرونة نجرسكو فرن", price: 95, available: true }
+    ];
+
+    function getStatusMeta(status) {
+      const map = {
+        pending_vendor: { label: "بانتظار موافقة المطعم", badge: "bg-amber-100 text-amber-800" },
+        preparing: { label: "قيد التجهيز", badge: "bg-orange-100 text-orange-800" },
+        ready_for_captain: { label: "جاهز لاستلام الكابتن", badge: "bg-emerald-100 text-emerald-800" },
+        accepted: { label: "تم القبول بواسطة كابتن برق", badge: "bg-sky-100 text-sky-800" },
+        picked_up: { label: "تم الاستلام من المطعم", badge: "bg-indigo-100 text-indigo-800" },
+        on_the_way: { label: "في الطريق للعميل", badge: "bg-purple-100 text-purple-800" },
+        delivered: { label: "تم التوصيل", badge: "bg-green-100 text-green-800" },
+        rejected: { label: "مرفوض من المطعم", badge: "bg-red-100 text-red-800" }
+      };
+      return map[status] || { label: status || "غير محدد", badge: "bg-gray-100 text-gray-800" };
+    }
+
+    function renderVendorActions(order) {
+      if (order.status === "pending_vendor") {
+        return `
+          <button
+            type="button"
+            data-action="preparing"
+            data-id="${order.id}"
+            class="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs sm:text-sm font-bold hover:bg-orange-700 transition cursor-pointer"
+          >
+            قبول وبدء التجهيز
+          </button>
+          <button
+            type="button"
+            data-action="rejected"
+            data-id="${order.id}"
+            class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs sm:text-sm font-bold hover:bg-red-700 transition cursor-pointer"
+          >
+            رفض الطلب
+          </button>
+        `;
+      }
+
+      if (order.status === "preparing") {
+        return `
+          <button
+            type="button"
+            data-action="ready_for_captain"
+            data-id="${order.id}"
+            class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition cursor-pointer"
+          >
+            جاهز للكابتن
+          </button>
+        `;
+      }
+
+      const info = order.captainName
+        ? `الكابتن: ${order.captainName}`
+        : "لا توجد إجراءات مطلوبة من المطعم حالياً";
+
+      return `<span class="text-xs font-semibold text-gray-500">${info}</span>`;
+    }
+
+    function updateStats(orders) {
+      document.getElementById("stat-pending").textContent =
+        orders.filter((o) => o.status === "pending_vendor").length;
+      document.getElementById("stat-preparing").textContent =
+        orders.filter((o) => o.status === "preparing").length;
+      document.getElementById("stat-ready").textContent =
+        orders.filter((o) => o.status === "ready_for_captain").length;
+      document.getElementById("stat-total").textContent = orders.length;
+    }
+
+    function renderOrders() {
+      updateStats(latestOrders);
+
+      const filtered = currentFilter === "all"
+        ? latestOrders
+        : latestOrders.filter((o) => o.status === currentFilter);
+
+      if (!filtered.length) {
+        ordersContainer.innerHTML = `
+          <div class="col-span-full p-8 text-center rounded-2xl border border-orange-200 bg-white text-gray-500">
+            لا توجد طلبات مطابقة للعرض حالياً لـ <strong class="text-gray-800">${currentVendorName}</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      ordersContainer.innerHTML = filtered.map((order) => {
+        const meta = getStatusMeta(order.status);
+        const itemsSummary = Array.isArray(order.items) && order.items.length
+          ? order.items.map((it) => `${it.name || it} × ${it.qty || 1}`).join(" • ")
+          : "تفاصيل الأصناف مرفقة مع الطلب";
+
+        return `
+          <article class="bg-white rounded-2xl border border-orange-200 p-4 sm:p-5 shadow-2xs space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-orange-600">#${String(order.id).slice(-6).toUpperCase()}</span>
+                <h3 class="text-base font-extrabold text-gray-900">${order.customerName || "عميل برق إكسبريس"}</h3>
+                <p class="text-xs text-gray-500">
+                  التوصيل إلى: ${order.deliveryArea || "مدينة دكرنس"}
+                  ${order.customerPhone ? ` • ${order.customerPhone}` : ""}
+                </p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${meta.badge}">
+                ${meta.label}
+              </span>
+            </div>
+
+            <div class="bg-orange-50/70 border border-orange-100 rounded-xl p-3 text-sm text-gray-800">
+              ${itemsSummary}
+              ${order.notes ? `<p class="text-xs text-orange-800 mt-1.5 font-semibold">ملاحظات: ${order.notes}</p>` : ""}
+            </div>
+
+            <div class="flex items-center justify-between text-sm font-bold text-gray-800 pt-1 border-t border-gray-100">
+              <span>إجمالي الطلب: ${Number(order.orderTotal || 0)} ج.م</span>
+              <span class="text-xs text-gray-500">توصيل الكابتن: ${Number(order.deliveryFee || 0)} ج.م</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              ${renderVendorActions(order)}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function subscribeToVendor(vendorName) {
+      if (typeof unsubscribeOrders === "function") {
+        unsubscribeOrders();
+      }
+
+      activeVendorLabel.textContent = vendorName;
+      liveStatusText.textContent = "● جاري المزامنة اللحظية...";
+
+      unsubscribeOrders = listenToVendorOrders(vendorName, (orders) => {
+        latestOrders = orders;
+        liveStatusText.textContent = "● متصل لحظياً بـ Firestore";
+        renderOrders();
+      });
+    }
+
+    applyVendorBtn.addEventListener("click", () => {
+      const cleaned = (vendorInput.value || "").trim();
+      if (!cleaned) return;
+      currentVendorName = cleaned;
+      subscribeToVendor(currentVendorName);
+    });
+
+    simulateOrderBtn.addEventListener("click", async () => {
+      simulateOrderBtn.disabled = true;
+      simulateOrderBtn.textContent = "جاري الإرسال...";
+      try {
+        await createOrder({
+          category: "مطاعم",
+          vendorName: currentVendorName,
+          pickupArea: "وسط مدينة دكرنس",
+          deliveryArea: "دكرنس - شارع المحطة",
+          customerName: "عميل تجريبي",
+          customerPhone: "01000000000",
+          items: [
+            { name: "وجبة فراخ مقرمشة", qty: 1 },
+            { name: "بطاطس كبيرة", qty: 1 }
+          ],
+          orderTotal: 185,
+          deliveryFee: 20,
+          paymentMethod: "cash",
+          notes: "طلب اختبار مباشر من لوحة المطعم"
+        });
+      } catch (err) {
+        console.error("فشل إرسال الطلب التجريبي:", err);
+        alert("تعذر إرسال الطلب التجريبي، تأكد من إعدادات Firestore.");
+      } finally {
+        simulateOrderBtn.disabled = false;
+        simulateOrderBtn.textContent = "+ طلب تجريبي";
+      }
+    });
+
+    document.addEventListener("click", async (event) => {
+      const filterBtn = event.target.closest(".filter-btn");
+      if (filterBtn) {
+        currentFilter = filterBtn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          const active = b.dataset.filter === currentFilter;
+          b.className = active
+            ? "filter-btn px-3 py-1.5 rounded-lg bg-orange-600 text-white font-bold cursor-pointer"
+            : "filter-btn px-3 py-1.5 rounded-lg bg-white border border-orange-200 text-gray-700 font-semibold cursor-pointer";
+        });
+        renderOrders();
+        return;
+      }
+
+      const actionBtn = event.target.closest("button[data-action][data-id]");
+      if (!actionBtn) return;
+
+      const orderId = actionBtn.dataset.id;
+      const nextStatus = actionBtn.dataset.action;
+      const oldText = actionBtn.textContent;
+
+      actionBtn.disabled = true;
+      actionBtn.textContent = "جاري التحديث...";
+
+      try {
+        await updateVendorOrderStatus(orderId, nextStatus);
+      } catch (err) {
+        console.error("خطأ في تحديث حالة الطلب:", err);
+        alert("تعذر تحديث حالة الطلب، حاول مرة أخرى.");
+        actionBtn.disabled = false;
+        actionBtn.textContent = oldText;
+      }
+    });
+
+    function renderMenu() {
+      menuItemsList.innerHTML = menuItems.map((item) => `
+        <div class="bg-white rounded-2xl border border-orange-200 p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-gray-900">${item.name}</h3>
+            <p class="text-sm font-bold text-orange-600">${item.price} ج.م</p>
+          </div>
+          <button
+            type="button"
+            data-toggle-menu="${item.id}"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+              item.available
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-gray-200 text-gray-700"
+            }"
+          >
+            ${item.available ? "متاح" : "غير متاح"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    addMenuForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("menu-item-name");
+      const priceInput = document.getElementById("menu-item-price");
+      const name = nameInput.value.trim();
+      const price = Number(priceInput.value);
+      if (!name || !price) return;
+
+      menuItems.unshift({
+        id: Date.now(),
+        name,
+        price,
+        available: true
+      });
+      nameInput.value = "";
+      priceInput.value = "";
+      renderMenu();
+    });
+
+    menuItemsList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-toggle-menu]");
+      if (!btn) return;
+      const id = Number(btn.dataset.toggleMenu);
+      menuItems = menuItems.map((item) =>
+        item.id === id ? { ...item, available: !item.available } : item
+      );
+      renderMenu();
+    });
+
+    tabOrders.addEventListener("click", () => {
+      ordersSection.classList.remove("hidden");
+      menuSection.classList.add("hidden");
+      tabOrders.className = "px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-bold cursor-pointer";
+      tabMenu.className = "px-4 py-2 rounded-xl bg-white border border-orange-200 text-gray-700 text-sm font-bold hover:bg-orange-50 cursor-pointer";
+    });
+
+    tabMenu.addEventListener("click", () => {
+      menuSection.classList.remove("hidden");
+      ordersSection.classList.add("hidden");
+      tabMenu.className = "px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-bold cursor-pointer";
+      tabOrders.className = "px-4 py-2 rounded-xl bg-white border border-orange-200 text-gray-700 text-sm font-bold hover:bg-orange-50 cursor-pointer";
+    });
+
+    renderMenu();
+    subscribeToVendor(currentVendorName);
+  </script>
+</body>
+</html>
