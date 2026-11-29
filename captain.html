@@ -3,991 +3,368 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كابتن برق - برق إكسبريس</title>
+  <title>كابتن برق — برق إكسبريس دكرنس</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #f97316;
-      --primary-dark: #ea580c;
-      --primary-soft: #fff7ed;
-      --primary-border: #fed7aa;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
       font-family: 'Cairo', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 84px;
-    }
-
-    .app-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 16px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.25);
-    }
-
-    .header-top {
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.2);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .brand p {
-      font-size: 12px;
-      opacity: 0.92;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .icon-btn.muted {
-      opacity: 0.65;
-    }
-
-    .status-bar {
-      max-width: 680px;
-      margin: 12px auto 0;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .status-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      display: inline-block;
-    }
-
-    .dot.online {
-      background: #4ade80;
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
-    }
-
-    .toggle-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .toggle-btn.online {
-      background: #ffffff;
-      color: var(--success);
-    }
-
-    .toggle-btn.offline {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 16px auto 0;
-      padding: 0 16px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .stat-card span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-top: 2px;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .card.highlight {
-      border-color: var(--primary-border);
-      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
-    }
-
-    .order-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .order-id {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      display: inline-block;
-    }
-
-    .pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .pill.cash {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .pill.paid {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .vendor-name {
-      font-size: 17px;
-      font-weight: 800;
-      margin-top: 6px;
-    }
-
-    .category-tag {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .meta-list {
-      margin: 12px 0;
-      display: grid;
-      gap: 8px;
-      font-size: 14px;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .meta-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .meta-row span {
-      color: var(--muted);
-    }
-
-    .meta-row strong {
-      text-align: left;
-    }
-
-    .note-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #334155;
-      margin-bottom: 12px;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 12px 0 16px;
-    }
-
-    .step {
-      text-align: center;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #f1f5f9;
-      color: var(--muted);
-      border: 1px solid transparent;
-    }
-
-    .step.done {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .step.current {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border-color: var(--primary);
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      flex: 1;
-      min-width: 120px;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s ease;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-danger-soft {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 18px;
-      color: var(--muted);
-    }
-
-    .empty-state p {
-      margin-top: 6px;
-      font-size: 14px;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .history-item:last-child {
-      border-bottom: none;
-    }
-
-    .history-item h4 {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .history-item p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .fee-badge {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--success);
-      white-space: nowrap;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
-      z-index: 30;
-    }
-
-    .nav-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 6px 4px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--primary-dark);
-      background: var(--primary-soft);
-      font-weight: 800;
-    }
-
-    .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 50;
-      transition: transform 0.25s ease;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 480px) {
-      .stats-grid {
-        gap: 8px;
-      }
-      .stat-card strong {
-        font-size: 16px;
-      }
-      .steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      background-color: #fffaf5;
+      color: #1f2937;
     }
   </style>
 </head>
-<body>
-  <div id="toast" class="toast"></div>
+<body class="min-h-screen flex flex-col">
 
-  <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-badge">⚡</div>
+  <!-- الشريط العلوي -->
+  <header class="bg-white border-b border-orange-200 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-orange-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+          🏍️
+        </div>
         <div>
-          <h1>كابتن برق</h1>
-          <p>برق إكسبريس • دكرنس والقرى المجاورة</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold text-gray-900">تطبيق كابتن برق</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700">دكرنس</span>
+          </div>
+          <p class="text-xs text-gray-500">استلام وتوصيل الطلبات لحظياً • برق إكسبريس</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button id="soundToggle" class="icon-btn" type="button" title="الصوت">🔊 صوت</button>
-        <button id="simulateOrderBtn" class="icon-btn" type="button">+ طلب تجريبي</button>
-      </div>
-    </div>
 
-    <div class="status-bar">
-      <div class="status-label">
-        <span id="statusDot" class="dot online"></span>
-        <span id="statusText">متاح لاستقبال الطلبات</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <input
+          id="captain-name-input"
+          type="text"
+          value="كابتن أحمد — دكرنس"
+          placeholder="اسم الكابتن"
+          class="px-3 py-2 text-sm rounded-xl border border-orange-200 bg-orange-50/40 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        />
+        <input
+          id="captain-id-input"
+          type="text"
+          value="captain-1"
+          placeholder="كود الكابتن"
+          class="w-28 px-3 py-2 text-sm rounded-xl border border-orange-200 bg-orange-50/40 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        />
+        <button
+          id="save-captain-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-sm font-bold hover:bg-orange-700 transition cursor-pointer"
+        >
+          تحديث الكابتن
+        </button>
       </div>
-      <button id="availabilityBtn" class="toggle-btn online" type="button">أونلاين</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="stats-grid">
-      <div class="stat-card">
-        <span>طلبات اليوم</span>
-        <strong id="completedCount">0</strong>
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- بطاقات الإحصائيات -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">طلبات جاهزة للاستلام</p>
+        <p id="stat-ready" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
       </div>
-      <div class="stat-card">
-        <span>أرباح التوصيل</span>
-        <strong id="earningsTotal">0 ج</strong>
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">قيد التوصيل حالياً</p>
+        <p id="stat-active" class="text-2xl font-extrabold text-orange-600 mt-1">0</p>
       </div>
-      <div class="stat-card">
-        <span>عهدة كاش</span>
-        <strong id="cashTotal">0 ج</strong>
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">طلبات مكتملة</p>
+        <p id="stat-delivered" class="text-2xl font-extrabold text-green-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-2xs">
+        <p class="text-xs font-semibold text-gray-500">أرباح التوصيل المتوقعة</p>
+        <p id="stat-earnings" class="text-2xl font-extrabold text-gray-900 mt-1">0 ج.م</p>
       </div>
     </section>
 
-    <!-- تبويب الطلبات والنشط -->
-    <section id="tab-orders" class="section active">
-      <div class="section-head">
-        <h2 class="section-title">الطلب النشط حالياً</h2>
-      </div>
-      <div id="activeOrderContainer"></div>
+    <!-- شريط الحالة -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-200 pb-3">
+      <p class="text-sm font-bold text-gray-800">
+        الكابتن النشط: <span id="active-captain-label" class="text-orange-600">كابتن أحمد — دكرنس</span>
+      </p>
+      <span id="captain-live-badge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+        ● متصل لحظياً بـ Firestore
+      </span>
+    </div>
 
-      <div class="section-head" style="margin-top: 20px;">
-        <h2 class="section-title">طلبات متاحة في دكرنس والقرى</h2>
-        <span id="availableCount" class="order-id">0 طلب</span>
+    <!-- الطلبات الجاهزة للاستلام من المطاعم -->
+    <section class="space-y-3">
+      <h2 class="text-base sm:text-lg font-extrabold text-gray-900">
+        طلبات جاهزة للاستلام من المطاعم (`ready_for_captain`)
+      </h2>
+      <div id="ready-orders-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="col-span-full p-8 text-center rounded-2xl border border-orange-200 bg-white text-gray-500">
+          جاري البحث عن طلبات جاهزة في دكرنس...
+        </div>
       </div>
-      <div id="availableOrdersContainer"></div>
     </section>
 
-    <!-- تبويب المحفظة والسجل -->
-    <section id="tab-wallet" class="section">
-      <div class="section-head">
-        <h2 class="section-title">سجل الرحلات والمستحقات</h2>
-        <button id="resetDemoBtn" class="btn btn-outline" style="flex: 0; padding: 6px 12px; font-size: 12px;" type="button">
-          تصفير اليوم
-        </button>
-      </div>
-      <div class="card">
-        <div id="historyContainer"></div>
+    <!-- طلباتي النشطة والمكتملة -->
+    <section class="space-y-3">
+      <h2 class="text-base sm:text-lg font-extrabold text-gray-900">
+        طلباتي المقبولة ومراحل التوصيل
+      </h2>
+      <div id="my-orders-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="col-span-full p-8 text-center rounded-2xl border border-orange-200 bg-white text-gray-500">
+          لم تقبل أي طلبات بعد. اضغط على «قبول الطلب» من القائمة أعلاه للبدء.
+        </div>
       </div>
     </section>
+
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="tab-orders" type="button">🛵 الطلبات</button>
-    <button class="nav-btn" data-tab="tab-wallet" type="button">💰 المحفظة والسجل</button>
-  </nav>
+  <script type="module">
+    import {
+      listenToReadyOrders,
+      listenToCaptainActiveOrders,
+      acceptOrderByCaptain,
+      updateCaptainDeliveryStatus
+    } from "./firebase-sync.js";
 
-  <script>
-    const STORAGE_KEY = 'barq_captain_state_v1';
+    const nameInput = document.getElementById("captain-name-input");
+    const idInput = document.getElementById("captain-id-input");
+    const saveCaptainBtn = document.getElementById("save-captain-btn");
+    const activeCaptainLabel = document.getElementById("active-captain-label");
+    const readyContainer = document.getElementById("ready-orders-container");
+    const myContainer = document.getElementById("my-orders-container");
+    const liveBadge = document.getElementById("captain-live-badge");
 
-    const SAMPLE_ORDERS = [
-      {
-        id: 'BRQ-1042',
-        category: 'مطاعم',
-        vendorName: 'مطعم النور للمشويات',
-        pickupArea: 'شارع المعاهدة، مدينة دكرنس',
-        deliveryArea: 'مدينة دكرنس - شارع الجيش',
-        customerName: 'أحمد محمود',
-        customerPhone: '01012345678',
-        deliveryFee: 20,
-        orderTotal: 145,
-        paymentMethod: 'cash',
-        notes: 'الدور الثالث، رن الجرس عند الوصول'
-      },
-      {
-        id: 'BRQ-1043',
-        category: 'صيدليات',
-        vendorName: 'صيدلية الشفاء',
-        pickupArea: 'ميدان المحطة، مدينة دكرنس',
-        deliveryArea: 'قرية ميت سلسيل / القرى المجاورة',
-        customerName: 'سارة حسن',
-        customerPhone: '01198765432',
-        deliveryFee: 30,
-        orderTotal: 85,
-        paymentMethod: 'paid',
-        notes: 'دواء محفوظ - يُسلّم باليد'
-      },
-      {
-        id: 'BRQ-1044',
-        category: 'سوبر ماركت',
-        vendorName: 'سوبر ماركت البركة',
-        pickupArea: 'شارع بور سعيد، مدينة دكرنس',
-        deliveryArea: 'مدينة دكرنس - حي السلام',
-        customerName: 'محمود إبراهيم',
-        customerPhone: '01234567890',
-        deliveryFee: 20,
-        orderTotal: 210,
-        paymentMethod: 'cash',
-        notes: 'يوجد أكياس مشروبات باردة'
-      }
-    ];
+    let currentCaptain = {
+      id: (idInput.value || "captain-1").trim(),
+      name: (nameInput.value || "كابتن برق").trim()
+    };
 
-    const STAGES = [
-      { key: 'to_vendor', label: 'التوجه للمتجر', action: 'تأكيد استلام الطلب' },
-      { key: 'picked_up', label: 'تم الاستلام', action: 'بدء التوصيل للعميل' },
-      { key: 'on_way', label: 'في الطريق', action: 'تأكيد تسليم الطلب' },
-      { key: 'delivered', label: 'تم التسليم', action: 'مكتمل' }
-    ];
+    let readyOrders = [];
+    let myOrders = [];
+    let unsubscribeReady = null;
+    let unsubscribeMine = null;
 
-    let sampleIndex = 0;
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved) return saved;
-      } catch (e) {}
-      return {
-        isOnline: true,
-        soundEnabled: true,
-        activeOrder: null,
-        availableOrders: [SAMPLE_ORDERS[0]],
-        completedOrders: [],
-        earnings: 0,
-        cashCollected: 0
+    function getStatusMeta(status) {
+      const map = {
+        ready_for_captain: { label: "جاهز للاستلام", badge: "bg-emerald-100 text-emerald-800" },
+        accepted: { label: "تم القبول — متجه للمطعم", badge: "bg-sky-100 text-sky-800" },
+        picked_up: { label: "تم الاستلام من المطعم", badge: "bg-indigo-100 text-indigo-800" },
+        on_the_way: { label: "في الطريق للعميل", badge: "bg-purple-100 text-purple-800" },
+        delivered: { label: "تم التوصيل", badge: "bg-green-100 text-green-800" }
       };
+      return map[status] || { label: status || "غير محدد", badge: "bg-gray-100 text-gray-800" };
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2400);
-    }
-
-    function playAlertSound() {
-      if (!state.soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(780, ctx.currentTime);
-        osc.frequency.setValueAtTime(980, ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
-      } catch (e) {}
-    }
-
-    function addSimulatedOrder() {
-      const base = SAMPLE_ORDERS[sampleIndex % SAMPLE_ORDERS.length];
-      sampleIndex++;
-      const newOrder = {
-        ...base,
-        id: 'BRQ-' + Math.floor(1050 + Math.random() * 8900)
-      };
-      state.availableOrders.unshift(newOrder);
-      saveState();
-      playAlertSound();
-      showToast(`طلب جديد من ${newOrder.vendorName}`);
-      render();
-    }
-
-    function acceptOrder(orderId) {
-      if (state.activeOrder) {
-        showToast('أنهِ الطلب النشط أولاً قبل قبول طلب جديد');
-        return;
-      }
-      const idx = state.availableOrders.findIndex((o) => o.id === orderId);
-      if (idx === -1) return;
-      const [order] = state.availableOrders.splice(idx, 1);
-      state.activeOrder = { ...order, stageIndex: 0 };
-      saveState();
-      showToast(`تم قبول الطلب ${order.id}`);
-      render();
-    }
-
-    function rejectOrder(orderId) {
-      state.availableOrders = state.availableOrders.filter((o) => o.id !== orderId);
-      saveState();
-      showToast('تم استبعاد الطلب');
-      render();
-    }
-
-    function advanceOrderStage() {
-      const order = state.activeOrder;
-      if (!order) return;
-
-      if (order.stageIndex < 2) {
-        order.stageIndex += 1;
-        saveState();
-        showToast(`الحالة الآن: ${STAGES[order.stageIndex].label}`);
-        render();
-        return;
+    function renderDeliveryActions(order) {
+      if (order.status === "accepted") {
+        return `
+          <button
+            type="button"
+            data-delivery-action="picked_up"
+            data-id="${order.id}"
+            class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-700 transition cursor-pointer"
+          >
+            تأكيد الاستلام من المطعم
+          </button>
+        `;
       }
 
-      if (order.stageIndex === 2) {
-        state.earnings += Number(order.deliveryFee || 0);
-        if (order.paymentMethod === 'cash') {
-          state.cashCollected += Number(order.orderTotal || 0);
-        }
-        state.completedOrders.unshift({
-          ...order,
-          deliveredAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-        });
-        state.activeOrder = null;
-        saveState();
-        showToast(`تم تسليم الطلب ${order.id} وإضافة ${order.deliveryFee} ج`);
-        render();
-      }
-    }
-
-    function renderStats() {
-      document.getElementById('completedCount').textContent = state.completedOrders.length;
-      document.getElementById('earningsTotal').textContent = `${state.earnings} ج`;
-      document.getElementById('cashTotal').textContent = `${state.cashCollected} ج`;
-    }
-
-    function renderStatus() {
-      const dot = document.getElementById('statusDot');
-      const text = document.getElementById('statusText');
-      const btn = document.getElementById('availabilityBtn');
-      const soundBtn = document.getElementById('soundToggle');
-
-      if (state.isOnline) {
-        dot.classList.add('online');
-        text.textContent = 'متاح لاستقبال الطلبات';
-        btn.textContent = 'أونلاين';
-        btn.className = 'toggle-btn online';
-      } else {
-        dot.classList.remove('online');
-        text.textContent = 'غير متاح حالياً';
-        btn.textContent = 'أوفلاين';
-        btn.className = 'toggle-btn offline';
+      if (order.status === "picked_up") {
+        return `
+          <button
+            type="button"
+            data-delivery-action="on_the_way"
+            data-id="${order.id}"
+            class="px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs sm:text-sm font-bold hover:bg-purple-700 transition cursor-pointer"
+          >
+            بدء التوصيل للعميل
+          </button>
+        `;
       }
 
-      soundBtn.textContent = state.soundEnabled ? '🔊 صوت' : '🔇 صامت';
-      soundBtn.classList.toggle('muted', !state.soundEnabled);
+      if (order.status === "on_the_way") {
+        return `
+          <button
+            type="button"
+            data-delivery-action="delivered"
+            data-id="${order.id}"
+            class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition cursor-pointer"
+          >
+            تأكيد تسليم الطلب للعميل
+          </button>
+        `;
+      }
+
+      return `<span class="text-xs font-bold text-green-700">✓ تم إكمال توصيل هذا الطلب</span>`;
     }
 
-    function renderActiveOrder() {
-      const container = document.getElementById('activeOrderContainer');
-      const order = state.activeOrder;
+    function updateStats() {
+      const activeCount = myOrders.filter((o) =>
+        ["accepted", "picked_up", "on_the_way"].includes(o.status)
+      ).length;
+      const deliveredOrders = myOrders.filter((o) => o.status === "delivered");
+      const earnings = deliveredOrders.reduce((sum, o) => sum + Number(o.deliveryFee || 0), 0);
 
-      if (!order) {
-        container.innerHTML = `
-          <div class="card empty-state">
-            <strong>لا يوجد طلب نشط حالياً</strong>
-            <p>اقبل طلباً من القائمة بالأسفل لبدء التوصيل في دكرنس أو القرى المجاورة.</p>
+      document.getElementById("stat-ready").textContent = readyOrders.length;
+      document.getElementById("stat-active").textContent = activeCount;
+      document.getElementById("stat-delivered").textContent = deliveredOrders.length;
+      document.getElementById("stat-earnings").textContent = `${earnings} ج.م`;
+    }
+
+    function renderReadyOrders() {
+      updateStats();
+
+      if (!readyOrders.length) {
+        readyContainer.innerHTML = `
+          <div class="col-span-full p-8 text-center rounded-2xl border border-orange-200 bg-white text-gray-500">
+            لا توجد طلبات جاهزة للاستلام حاليًا في دكرنس.
           </div>
         `;
         return;
       }
 
-      const currentStage = STAGES[order.stageIndex];
-      const mapQuery = encodeURIComponent(order.stageIndex === 0 ? order.pickupArea : order.deliveryArea);
-      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
-
-      const stepsHtml = STAGES.map((st, idx) => {
-        let cls = 'step';
-        if (idx < order.stageIndex) cls += ' done';
-        else if (idx === order.stageIndex) cls += ' current';
-        return `<div class="${cls}">${st.label}</div>`;
-      }).join('');
-
-      container.innerHTML = `
-        <div class="card highlight">
-          <div class="order-top">
-            <div>
-              <span class="order-id">#${order.id}</span>
-              <div class="vendor-name">${order.vendorName}</div>
-              <div class="category-tag">القسم: ${order.category}</div>
-            </div>
-            <span class="pill ${order.paymentMethod === 'cash' ? 'cash' : 'paid'}">
-              ${order.paymentMethod === 'cash' ? `تحصيل كاش: ${order.orderTotal} ج` : 'مدفوع مسبقاً'}
-            </span>
-          </div>
-
-          <div class="steps">${stepsHtml}</div>
-
-          <div class="meta-list">
-            <div class="meta-row">
-              <span>الاستلام من:</span>
-              <strong>${order.pickupArea}</strong>
-            </div>
-            <div class="meta-row">
-              <span>التوصيل إلى:</span>
-              <strong>${order.deliveryArea}</strong>
-            </div>
-            <div class="meta-row">
-              <span>العميل:</span>
-              <strong>${order.customerName} (${order.customerPhone})</strong>
-            </div>
-            <div class="meta-row">
-              <span>أجر التوصيل:</span>
-              <strong>${order.deliveryFee} جنيه</strong>
-            </div>
-          </div>
-
-          ${order.notes ? `<div class="note-box">📌 ملاحظة: ${order.notes}</div>` : ''}
-
-          <div class="btn-row">
-            <button id="advanceBtn" class="btn btn-success" type="button">${currentStage.action}</button>
-            <a class="btn btn-outline" href="${mapUrl}" target="_blank" rel="noopener">🗺️ الخرائط</a>
-            <a class="btn btn-outline" href="tel:${order.customerPhone}">📞 اتصال</a>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('advanceBtn').addEventListener('click', advanceOrderStage);
-    }
-
-    function renderAvailableOrders() {
-      const container = document.getElementById('availableOrdersContainer');
-      const countBadge = document.getElementById('availableCount');
-
-      if (!state.isOnline) {
-        countBadge.textContent = '0 طلب';
-        container.innerHTML = `
-          <div class="card empty-state">
-            <strong>أنت في وضع غير متاح</strong>
-            <p>حوِّل حالتك إلى «أونلاين» لاستقبال الطلبات الجديدة.</p>
-          </div>
-        `;
-        return;
-      }
-
-      countBadge.textContent = `${state.availableOrders.length} طلب`;
-
-      if (!state.availableOrders.length) {
-        container.innerHTML = `
-          <div class="card empty-state">
-            <strong>لا توجد طلبات متاحة حالياً</strong>
-            <p>اضغط «+ طلب تجريبي» في الأعلى لتجربة وصول طلب جديد.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = state.availableOrders
-        .map(
-          (order) => `
-          <div class="card">
-            <div class="order-top">
+      readyContainer.innerHTML = readyOrders.map((order) => {
+        const meta = getStatusMeta(order.status);
+        return `
+          <article class="bg-white rounded-2xl border border-orange-200 p-4 sm:p-5 shadow-2xs space-y-3">
+            <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="order-id">#${order.id}</span>
-                <div class="vendor-name">${order.vendorName}</div>
-                <div class="category-tag">${order.category} • ${order.pickupArea}</div>
+                <span class="text-xs font-bold text-orange-600">#${String(order.id).slice(-6).toUpperCase()}</span>
+                <h3 class="text-base font-extrabold text-gray-900">${order.vendorName || "مطعم في دكرنس"}</h3>
+                <p class="text-xs text-gray-500">الاستلام من: ${order.pickupArea || "مدينة دكرنس"}</p>
+                <p class="text-xs text-gray-700 font-semibold mt-0.5">التوصيل إلى: ${order.deliveryArea || "دكرنس"}</p>
               </div>
-              <span class="pill ${order.paymentMethod === 'cash' ? 'cash' : 'paid'}">
-                ${order.paymentMethod === 'cash' ? 'كاش' : 'مدفوع'}
+              <span class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${meta.badge}">
+                ${meta.label}
               </span>
             </div>
 
-            <div class="meta-list">
-              <div class="meta-row">
-                <span>وجهة التوصيل:</span>
-                <strong>${order.deliveryArea}</strong>
-              </div>
-              <div class="meta-row">
-                <span>أجر التوصيل:</span>
-                <strong>${order.deliveryFee} جنيه</strong>
-              </div>
-              <div class="meta-row">
-                <span>إجمالي الطلب:</span>
-                <strong>${order.orderTotal} جنيه</strong>
-              </div>
+            <div class="flex items-center justify-between text-sm font-bold text-gray-800 bg-orange-50/70 p-2.5 rounded-xl">
+              <span>قيمة الطلب: ${Number(order.orderTotal || 0)} ج.م</span>
+              <span class="text-emerald-700">أجرة التوصيل: ${Number(order.deliveryFee || 0)} ج.م</span>
             </div>
 
-            <div class="btn-row">
-              <button class="btn btn-primary" data-accept="${order.id}" type="button">قبول الطلب</button>
-              <button class="btn btn-danger-soft" data-reject="${order.id}" type="button">تجاهل</button>
-            </div>
-          </div>
-        `
-        )
-        .join('');
-
-      container.querySelectorAll('[data-accept]').forEach((btn) => {
-        btn.addEventListener('click', () => acceptOrder(btn.dataset.accept));
-      });
-      container.querySelectorAll('[data-reject]').forEach((btn) => {
-        btn.addEventListener('click', () => rejectOrder(btn.dataset.reject));
-      });
+            <button
+              type="button"
+              data-accept-id="${order.id}"
+              class="w-full py-2.5 rounded-xl bg-orange-600 text-white text-sm font-extrabold hover:bg-orange-700 transition cursor-pointer"
+            >
+              قبول الطلب وتنفيذه
+            </button>
+          </article>
+        `;
+      }).join("");
     }
 
-    function renderHistory() {
-      const container = document.getElementById('historyContainer');
-      if (!state.completedOrders.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <strong>لا توجد رحلات مكتملة بعد</strong>
-            <p>الطلبات التي يتم تسليمها ستظهر هنا مع قيمة التوصيل.</p>
+    function renderMyOrders() {
+      updateStats();
+
+      if (!myOrders.length) {
+        myContainer.innerHTML = `
+          <div class="col-span-full p-8 text-center rounded-2xl border border-orange-200 bg-white text-gray-500">
+            لا توجد طلبات مسجلة باسم <strong class="text-gray-800">${currentCaptain.name}</strong> حالياً.
           </div>
         `;
         return;
       }
 
-      container.innerHTML = state.completedOrders
-        .map(
-          (item) => `
-          <div class="history-item">
-            <div>
-              <h4>#${item.id} • ${item.vendorName}</h4>
-              <p>${item.deliveryArea} • تم التسليم ${item.deliveredAt || ''}</p>
+      myContainer.innerHTML = myOrders.map((order) => {
+        const meta = getStatusMeta(order.status);
+        return `
+          <article class="bg-white rounded-2xl border border-orange-200 p-4 sm:p-5 shadow-2xs space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-orange-600">#${String(order.id).slice(-6).toUpperCase()}</span>
+                <h3 class="text-base font-extrabold text-gray-900">${order.vendorName || "مطعم في دكرنس"}</h3>
+                <p class="text-xs text-gray-600">العميل: ${order.customerName || "عميل برق إكسبريس"} ${order.customerPhone ? `(${order.customerPhone})` : ""}</p>
+                <p class="text-xs text-gray-700 font-semibold mt-0.5">التوصيل إلى: ${order.deliveryArea || "دكرنس"}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap ${meta.badge}">
+                ${meta.label}
+              </span>
             </div>
-            <div class="fee-badge">+${item.deliveryFee} ج</div>
-          </div>
-        `
-        )
-        .join('');
+
+            <div class="flex items-center justify-between text-sm font-bold text-gray-800 bg-orange-50/70 p-2.5 rounded-xl">
+              <span>إجمالي الطلب: ${Number(order.orderTotal || 0)} ج.م</span>
+              <span class="text-emerald-700">أجرة التوصيل: ${Number(order.deliveryFee || 0)} ج.م</span>
+            </div>
+
+            <div class="pt-1">
+              ${renderDeliveryActions(order)}
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function render() {
-      renderStatus();
-      renderStats();
-      renderActiveOrder();
-      renderAvailableOrders();
-      renderHistory();
-    }
+    function subscribeCaptainListeners() {
+      if (typeof unsubscribeReady === "function") unsubscribeReady();
+      if (typeof unsubscribeMine === "function") unsubscribeMine();
 
-    document.getElementById('availabilityBtn').addEventListener('click', () => {
-      state.isOnline = !state.isOnline;
-      saveState();
-      render();
-    });
+      activeCaptainLabel.textContent = `${currentCaptain.name} (${currentCaptain.id})`;
+      liveBadge.textContent = "● جاري المزامنة اللحظية...";
 
-    document.getElementById('soundToggle').addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      saveState();
-      renderStatus();
-    });
-
-    document.getElementById('simulateOrderBtn').addEventListener('click', addSimulatedOrder);
-
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      state.completedOrders = [];
-      state.earnings = 0;
-      state.cashCollected = 0;
-      saveState();
-      showToast('تم تصفير سجل اليوم');
-      render();
-    });
-
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
+      unsubscribeReady = listenToReadyOrders((orders) => {
+        readyOrders = orders;
+        liveBadge.textContent = "● متصل لحظياً بـ Firestore";
+        renderReadyOrders();
       });
+
+      unsubscribeMine = listenToCaptainActiveOrders(currentCaptain.id, (orders) => {
+        myOrders = orders;
+        liveBadge.textContent = "● متصل لحظياً بـ Firestore";
+        renderMyOrders();
+      });
+    }
+
+    saveCaptainBtn.addEventListener("click", () => {
+      const nextName = (nameInput.value || "").trim();
+      const nextId = (idInput.value || "").trim();
+      if (!nextName || !nextId) return;
+
+      currentCaptain = { id: nextId, name: nextName };
+      subscribeCaptainListeners();
     });
 
-    render();
+    document.addEventListener("click", async (event) => {
+      const acceptBtn = event.target.closest("button[data-accept-id]");
+      if (acceptBtn) {
+        const orderId = acceptBtn.dataset.acceptId;
+        const oldText = acceptBtn.textContent;
+        acceptBtn.disabled = true;
+        acceptBtn.textContent = "جاري القبول...";
+
+        try {
+          await acceptOrderByCaptain(orderId, currentCaptain);
+        } catch (err) {
+          alert(err?.message || "تعذر قبول الطلب، ربما قبله كابتن آخر.");
+          acceptBtn.disabled = false;
+          acceptBtn.textContent = oldText;
+        }
+        return;
+      }
+
+      const deliveryBtn = event.target.closest("button[data-delivery-action][data-id]");
+      if (deliveryBtn) {
+        const orderId = deliveryBtn.dataset.id;
+        const nextStatus = deliveryBtn.dataset.deliveryAction;
+        const oldText = deliveryBtn.textContent;
+        deliveryBtn.disabled = true;
+        deliveryBtn.textContent = "جاري التحديث...";
+
+        try {
+          await updateCaptainDeliveryStatus(orderId, nextStatus);
+        } catch (err) {
+          console.error("خطأ في تحديث حالة التوصيل:", err);
+          alert("تعذر تحديث حالة التوصيل، حاول مرة أخرى.");
+          deliveryBtn.disabled = false;
+          deliveryBtn.textContent = oldText;
+        }
+      }
+    });
+
+    subscribeCaptainListeners();
   </script>
 </body>
 </html>
