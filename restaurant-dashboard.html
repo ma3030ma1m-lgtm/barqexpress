@@ -1,1 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برق إكسبريس — لوحة المطعم</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f6f7f9;
+      color: #1f2937;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #f97316;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .badge-area {
+      background: #fff7ed;
+      color: #ea580c;
+      border: 1px solid #fed7aa;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      padding: 9px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    select {
+      background: #fff;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: #f97316;
+      color: #fff;
+      border-color: #f97316;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: #ea580c;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .c-orange { color: #ea580c; }
+    .c-green { color: #059669; }
+    .c-blue { color: #2563eb; }
+    .c-dark { color: #111827; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      background: #fff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+      font-weight: 700;
+    }
+
+    .filter-btn.active {
+      background: #f97316;
+      color: #fff;
+      border-color: #f97316;
+    }
+
+    .orders-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .order-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .order-id {
+      font-weight: 800;
+      font-size: 15px;
+      color: #ea580c;
+    }
+
+    .status-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .status-tag.ready {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .customer-name {
+      margin: 4px 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .items-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+
+    .order-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .totals {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-ready {
+      background: #059669;
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      padding: 10px 16px;
+    }
+
+    .btn-ready:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-ready:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .empty-box {
+      background: #fff;
+      border: 1px dashed #d1d5db;
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1 class="brand-title">برق إكسبريس — لوحة المطعم</h1>
+          <p class="brand-sub">مزامنة لحظية مع Firestore • كابتن برق</p>
+        </div>
+        <span class="badge-area" id="areaBadge">دكرنس</span>
+      </div>
+
+      <div class="controls">
+        <select id="storeSelect" aria-label="اختيار المطعم">
+          <option value="barq-dekernes" data-name="مطعم البرق دكرنس" data-area="دكرنس">
+            مطعم البرق دكرنس
+          </option>
+        </select>
+        <button type="button" class="btn-primary" id="refreshBtn">تحديث المتجر</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-row">
+      <div class="live-pill">
+        <span class="dot"></span>
+        <span id="connectionStatus">متصل لحظياً بـ Firestore</span>
+      </div>
+      <div id="actionFeedback" style="font-size: 13px; color: #4b5563;"></div>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">بانتظار الموافقة</div>
+        <div class="stat-value c-orange" id="statPending">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">قيد التجهيز</div>
+        <div class="stat-value c-orange" id="statPreparing">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">جاهز للكابتن</div>
+        <div class="stat-value c-green" id="statReady">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">إجمالي الطلبات</div>
+        <div class="stat-value c-dark" id="statTotal">0</div>
+      </div>
+    </section>
+
+    <h2 style="font-size: 17px; margin: 0 0 12px;">
+      الطلبات الواردة لـ <span id="headingStoreName">مطعم البرق دكرنس</span>
+    </h2>
+
+    <div class="filters" id="filtersBar">
+      <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+      <button type="button" class="filter-btn" data-filter="pending">جديد</button>
+      <button type="button" class="filter-btn" data-filter="preparing">قيد التجهيز</button>
+      <button type="button" class="filter-btn" data-filter="ready_for_captain">جاهز للكابتن</button>
+    </div>
+
+    <section class="orders-list" id="ordersList">
+      <div class="empty-box">جاري تحميل الطلبات لحظياً...</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      onSnapshot,
+      doc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // 1) استبدل هذه القيم ببيانات مشروعك الحقيقية من Firebase Console
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 2) إعدادات المطعم والمنطقة الموحدة مع تطبيق الكابتن
+    const ORDERS_COLLECTION = "orders";
+    const CURRENT_AREA = "دكرنس";
+    const CURRENT_RESTAURANT = {
+      id: "barq-dekernes",
+      name: "مطعم البرق دكرنس",
+      area: CURRENT_AREA
+    };
+
+    let allOrders = [];
+    let currentFilter = "all";
+    let unsubscribeOrders = null;
+
+    const ordersListEl = document.getElementById("ordersList");
+    const feedbackEl = document.getElementById("actionFeedback");
+    const connectionStatusEl = document.getElementById("connectionStatus");
+
+    function setFeedback(msg, isError = false) {
+      feedbackEl.textContent = msg;
+      feedbackEl.style.color = isError ? "#dc2626" : "#059669";
+    }
+
+    function normalizeStatus(status) {
+      if (!status) return "preparing";
+      if (status === "جاهز للكابتن" || status === "جاهز لاستلام الكابتن") {
+        return "ready_for_captain";
+      }
+      if (status === "قيد التجهيز") return "preparing";
+      if (status === "بانتظار الموافقة" || status === "جديد") return "pending";
+      return status;
+    }
+
+    function getStatusLabel(status) {
+      const s = normalizeStatus(status);
+      if (s === "ready_for_captain") return "جاهز لاستلام الكابتن";
+      if (s === "preparing") return "قيد التجهيز";
+      if (s === "pending") return "بانتظار الموافقة";
+      if (s === "assigned_to_captain") return "تم إسناده للكابتن";
+      return status;
+    }
+
+    function updateStats(orders) {
+      let pending = 0;
+      let preparing = 0;
+      let ready = 0;
+
+      for (const order of orders) {
+        const s = normalizeStatus(order.status);
+        if (s === "pending") pending++;
+        else if (s === "preparing") preparing++;
+        else if (s === "ready_for_captain") ready++;
+      }
+
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statPreparing").textContent = preparing;
+      document.getElementById("statReady").textContent = ready;
+      document.getElementById("statTotal").textContent = orders.length;
+    }
+
+    function renderOrders() {
+      const filtered =
+        currentFilter === "all"
+          ? allOrders
+          : allOrders.filter((o) => normalizeStatus(o.status) === currentFilter);
+
+      if (filtered.length === 0) {
+        ordersListEl.innerHTML = `<div class="empty-box">لا توجد طلبات في هذا التصنيف حالياً.</div>`;
+        return;
+      }
+
+      ordersListEl.innerHTML = filtered
+        .map((order) => {
+          const normStatus = normalizeStatus(order.status);
+          const isReady = normStatus === "ready_for_captain";
+          const itemsText = Array.isArray(order.items)
+            ? order.items
+                .map((i) => `${i.name || i} × ${i.qty || 1}`)
+                .join(" • ")
+            : (order.itemsText || "وجبة فراخ مقرمشة × 1 • بطاطس كبيرة × 1");
+
+          const notesText = order.notes ? `<div class="meta">ملاحظات: ${order.notes}</div>` : "";
+          const total = order.total ?? 185;
+          const deliveryFee = order.deliveryFee ?? 20;
+
+          return `
+            <article class="order-card" data-order-id="${order.id}">
+              <div class="order-top">
+                <div>
+                  <div class="order-id">#${order.code || order.id}</div>
+                  <h3 class="customer-name">${order.customerName || "عميل تجريبي"}</h3>
+                  <div class="meta">
+                    التوصيل إلى: ${order.address || `${CURRENT_AREA} - شارع المحطة`}<br/>
+                    ${order.customerPhone || "01000000000"}
+                  </div>
+                </div>
+                <span class="status-tag ${isReady ? "ready" : ""}">
+                  ${getStatusLabel(order.status)}
+                </span>
+              </div>
+
+              <div class="items-box">
+                <div><strong>${itemsText}</strong></div>
+                ${notesText}
+              </div>
+
+              <div class="order-footer">
+                <div class="totals">
+                  إجمالي الطلب: ${total} ج.م &nbsp;|&nbsp; توصيل الكابتن: ${deliveryFee} ج.م
+                </div>
+                <button
+                  type="button"
+                  class="btn-ready"
+                  data-ready-btn="${order.id}"
+                  ${isReady ? "disabled" : ""}
+                >
+                  ${isReady ? "تم الإرسال للكابتن" : "جاهز للكابتن"}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // 3) تحديث حالة الطلب في Firestore لتظهر فوراً في تطبيق الكابتن
+    async function markOrderReady(orderId) {
+      if (!orderId) return;
+      setFeedback("جاري الإرسال للكابتن...");
+
+      try {
+        const orderRef = doc(db, ORDERS_COLLECTION, orderId);
+        await updateDoc(orderRef, {
+          status: "ready_for_captain",
+          statusLabel: "جاهز لاستلام الكابتن",
+          area: CURRENT_AREA,
+          restaurantId: CURRENT_RESTAURANT.id,
+          restaurantName: CURRENT_RESTAURANT.name,
+          readyAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+        setFeedback(`تم تحديث الطلب #${orderId} ليصبح جاهزاً للكابتن في ${CURRENT_AREA}`);
+      } catch (err) {
+        console.error("خطأ أثناء تحديث الطلب:", err);
+        setFeedback(`تعذر تحديث الطلب: ${err.message}`, true);
+      }
+    }
+
+    // 4) الاستماع اللحظي لطلبات المطعم من Firestore
+    function subscribeToRestaurantOrders() {
+      if (unsubscribeOrders) {
+        unsubscribeOrders();
+      }
+
+      const q = query(
+        collection(db, ORDERS_COLLECTION),
+        where("restaurantId", "==", CURRENT_RESTAURANT.id)
+      );
+
+      unsubscribeOrders = onSnapshot(
+        q,
+        (snapshot) => {
+          connectionStatusEl.textContent = "متصل لحظياً بـ Firestore";
+          allOrders = snapshot.docs.map((d) => ({
+            id: d.id,
+            ...d.data()
+          }));
+          updateStats(allOrders);
+          renderOrders();
+        },
+        (error) => {
+          console.error("خطأ في مزامنة لوحة المطعم:", error);
+          connectionStatusEl.textContent = "خطأ في الاتصال بـ Firestore";
+          setFeedback(`خطأ في القراءة: ${error.message}`, true);
+        }
+      );
+    }
+
+    // أحداث الفلاتر والأزرار
+    document.getElementById("filtersBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderOrders();
+    });
+
+    ordersListEl.addEventListener("click", (e) => {
+      const readyBtn = e.target.closest("[data-ready-btn]");
+      if (!readyBtn) return;
+
+      markOrderReady(readyBtn.dataset.readyBtn);
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      setFeedback("جاري تحديث البيانات...");
+      subscribeToRestaurantOrders();
+    });
+
+    // بدء التشغيل
+    subscribeToRestaurantOrders();
+  </script>
+</body>
+</html>
 
