@@ -3,610 +3,431 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>برق إكسبريس</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#ff6b00" />
+  <title>برق إكسبريس — طلب وتوصيل في دكرنس</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #ff6b00;
-      --primary-dark: #e05a00;
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --soft-orange: #fff4ec;
-    }
-    * {
-      box-sizing: border-box;
-      font-family: Tahoma, Arial, sans-serif;
-    }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 30px;
-    }
-    header {
-      background: linear-gradient(135deg, #ff7b1c, #e65100);
-      color: #fff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 3px 10px rgba(230, 81, 0, 0.22);
-    }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      max-width: 640px;
-      margin: auto;
-    }
-    .brand-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: bold;
-    }
-    .brand-sub {
-      font-size: 11px;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-    header select {
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: none;
-      font-weight: bold;
-      background: #fff;
-      color: var(--text);
-      font-size: 12px;
-      max-width: 150px;
-    }
-    .container {
-      padding: 14px;
-      max-width: 640px;
-      margin: auto;
-    }
-    .card {
-      background: var(--card);
-      padding: 15px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--border);
-    }
-    .delivery-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .fee-pill {
-      background: var(--soft-orange);
-      color: var(--primary-dark);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: bold;
-      font-size: 13px;
-      border: 1px solid #ffd5b8;
-    }
-    .km-box {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-    .search-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-    .section-heading {
-      font-size: 15px;
-      font-weight: bold;
-      margin: 0 0 10px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .cat-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 12px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      color: var(--text);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition: 0.15s ease;
-      text-align: center;
-    }
-    .cat-btn:hover, .cat-btn.active {
-      border-color: var(--primary);
-      background: var(--soft-orange);
-      color: var(--primary-dark);
-    }
-    .cat-icon {
-      display: block;
-      font-size: 20px;
-      margin-bottom: 6px;
-    }
-    .store-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    .store-item:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-    .store-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .badge {
-      background: var(--soft-orange);
-      color: var(--primary-dark);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: bold;
-      white-space: nowrap;
-    }
-    .product-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 0;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .product-row:last-child {
-      border-bottom: none;
-    }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 15px;
-    }
-    .add-prod-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 12px;
-    }
-    .secondary-btn {
-      background: #f1f5f9;
-      color: var(--text);
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    label {
-      display: block;
-      margin-top: 11px;
-      margin-bottom: 5px;
-      font-weight: bold;
-      font-size: 13px;
-    }
-    input, textarea, .card select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14px;
-      background: #fff;
-    }
-    .submit-btn {
-      margin-top: 14px;
-      width: 100%;
-      padding: 12px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .submit-btn:hover {
-      background: var(--primary-dark);
-    }
-    .cart-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-    .total-line {
-      color: var(--primary-dark);
-      font-weight: bold;
-      font-size: 15px;
-      margin-top: 4px;
-    }
-    .result {
-      margin-top: 14px;
-      padding: 14px;
-      background: var(--soft-orange);
-      border: 1px solid var(--primary);
-      border-radius: 12px;
-      display: none;
-      line-height: 1.8;
-      font-size: 14px;
+      font-family: 'Cairo', sans-serif;
+      background-color: #fffaf5;
+      color: #1f2937;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="header-top">
-      <div>
-        <h1 class="brand-title">⚡ برق إكسبريس</h1>
-        <div class="brand-sub">توصيل في دكرنس 20 جنيه وخارجها 3 جنيه لكل كيلو</div>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي -->
+  <header class="bg-white border-b border-orange-200 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-orange-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+          ⚡
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold text-gray-900">برق إكسبريس</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700">دكرنس</span>
+          </div>
+          <p class="text-xs text-gray-500">اطلب من مطاعم ومتاجر دكرنس وتابع طلبك لحظياً مع كابتن برق</p>
+        </div>
       </div>
-      <select id="areaSelect" onchange="updateArea()">
-        <option value="دكرنس" data-outside="false" data-km="0">دكرنس</option>
-        <option value="خارج دكرنس" data-outside="true" data-km="1">خارج دكرنس</option>
-        <option value="ميت طريف" data-outside="true" data-km="3">ميت طريف</option>
-        <option value="دموه" data-outside="true" data-km="4">دموه</option>
-        <option value="ميت سويد" data-outside="true" data-km="5">ميت سويد</option>
-        <option value="نجير" data-outside="true" data-km="6">نجير</option>
-        <option value="محلة دمنة" data-outside="true" data-km="8">محلة دمنة</option>
-      </select>
+
+      <nav class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+        <a href="vendor.html" class="px-3 py-2 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 hover:bg-orange-100 transition">
+          لوحة المطعم
+        </a>
+        <a href="captain.html" class="px-3 py-2 rounded-xl bg-orange-600 text-white hover:bg-orange-700 transition">
+          كابتن برق
+        </a>
+      </nav>
     </div>
   </header>
 
-  <div class="container">
-    <div class="card">
-      <div class="delivery-banner">
-        <div id="areaText" style="font-weight: bold; font-size: 14px;">التوصيل إلى: دكرنس</div>
-        <div class="fee-pill" id="feeText">التوصيل: 20 جنيه</div>
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- العمود الأيمن: اختيار الأصناف ونموذج الطلب -->
+    <section class="lg:col-span-7 space-y-5">
+
+      <!-- اختيار المطعم والقسم -->
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 shadow-2xs space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base sm:text-lg font-extrabold text-gray-900">1. اختر المتجر أو المطعم في دكرنس</h2>
+          <span class="text-xs font-bold text-orange-700 bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+            توصيل سريع داخل دكرنس
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="vendor-select" class="block text-xs font-bold text-gray-700 mb-1">اسم المطعم / المتجر</label>
+            <select
+              id="vendor-select"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 bg-orange-50/30 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500"
+            >
+              <option value="مطعم البرق دكرنس" data-category="مطاعم" data-pickup="وسط مدينة دكرنس">مطعم البرق دكرنس</option>
+              <option value="مشويات النيل دكرنس" data-category="مشويات" data-pickup="دكرنس - الكورنيش">مشويات النيل دكرنس</option>
+              <option value="سوبر ماركت السريع دكرنس" data-category="بقالة وماركت" data-pickup="دكرنس - شارع المحطة">سوبر ماركت السريع دكرنس</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="delivery-area-input" class="block text-xs font-bold text-gray-700 mb-1">منطقة أو عنوان التوصيل في دكرنس</label>
+            <input
+              id="delivery-area-input"
+              type="text"
+              value="دكرنس - شارع الجلاء"
+              placeholder="مثال: دكرنس - شارع المحطة"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            />
+          </div>
+        </div>
       </div>
-      <div class="km-box" id="kmBox">
-        <label for="kmInput" style="margin-top: 0;">المسافة خارج دكرنس (كم) — 3 جنيه لكل كيلو:</label>
-        <input id="kmInput" type="number" min="1" step="0.5" value="1" oninput="recalculateFee()" />
-      </div>
-    </div>
 
-    <input
-      id="searchInput"
-      class="search-input"
-      type="text"
-      placeholder="ابحث عن مطعم، صيدلية، سوبر ماركت، عطر، أو منتج..."
-      oninput="handleSearch()"
-    />
-
-    <div id="homeView">
-      <div class="section-heading">الأقسام</div>
-      <div class="grid" id="categoriesGrid">
-        <button class="cat-btn" onclick="selectCategory('مطاعم')">
-          <span class="cat-icon">🍽️</span>مطاعم
-        </button>
-        <button class="cat-btn" onclick="selectCategory('صيدليات')">
-          <span class="cat-icon">💊</span>صيدليات
-        </button>
-        <button class="cat-btn" onclick="selectCategory('سوبر ماركت')">
-          <span class="cat-icon">🛒</span>سوبر ماركت
-        </button>
-        <button class="cat-btn" onclick="selectCategory('عطور')">
-          <span class="cat-icon">✨</span>عطور
-        </button>
+      <!-- قائمة الأصناف السريعة -->
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 shadow-2xs space-y-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-gray-900">2. أضف الأصناف إلى السلة</h2>
+        <div id="catalog-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
-      <div class="card">
-        <div class="section-heading">الأكثر طلباً في برق إكسبريس</div>
-        <div id="popularStoresList"></div>
+      <!-- بيانات العميل وتأكيد الطلب -->
+      <form id="order-form" class="bg-white rounded-2xl border border-orange-200 p-5 shadow-2xs space-y-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-gray-900">3. بياناتك وتأكيد الطلب</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="customer-name" class="block text-xs font-bold text-gray-700 mb-1">الاسم</label>
+            <input
+              id="customer-name"
+              type="text"
+              required
+              placeholder="مثال: محمود عادل"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            />
+          </div>
+          <div>
+            <label for="customer-phone" class="block text-xs font-bold text-gray-700 mb-1">رقم الهاتف</label>
+            <input
+              id="customer-phone"
+              type="tel"
+              required
+              placeholder="01xxxxxxxxx"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="payment-method" class="block text-xs font-bold text-gray-700 mb-1">طريقة الدفع</label>
+            <select
+              id="payment-method"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500"
+            >
+              <option value="cash">كاش عند الاستلام</option>
+              <option value="instapay_wallet">إنستا باي / محفظة إلكترونية</option>
+            </select>
+          </div>
+          <div>
+            <label for="order-notes" class="block text-xs font-bold text-gray-700 mb-1">ملاحظات إضافية (اختياري)</label>
+            <input
+              id="order-notes"
+              type="text"
+              placeholder="مثال: بدون شطة أو اتصل عند الوصول"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            />
+          </div>
+        </div>
+
+        <!-- ملخص السلة -->
+        <div class="bg-orange-50/70 border border-orange-200 rounded-2xl p-4 space-y-2">
+          <div id="cart-items-list" class="text-sm text-gray-700 space-y-1.5">
+            <p class="text-gray-500 text-xs">السلة فارغة — اختر صنفاً من القائمة أعلاه.</p>
+          </div>
+          <div class="border-t border-orange-200 pt-2.5 flex items-center justify-between text-xs text-gray-600">
+            <span>قيمة الأصناف: <strong id="subtotal-text">0 ج.م</strong></span>
+            <span>توصيل دكرنس: <strong id="delivery-fee-text">20 ج.م</strong></span>
+          </div>
+          <div class="flex items-center justify-between text-base font-extrabold text-gray-900 pt-1">
+            <span>الإجمالي النهائي</span>
+            <span id="grand-total-text" class="text-orange-600">20 ج.م</span>
+          </div>
+        </div>
+
+        <button
+          id="submit-order-btn"
+          type="submit"
+          class="w-full py-3 rounded-xl bg-orange-600 text-white text-sm sm:text-base font-extrabold hover:bg-orange-700 transition shadow-sm cursor-pointer"
+        >
+          إرسال الطلب الآن إلى برق إكسبريس
+        </button>
+      </form>
+    </section>
+
+    <!-- العمود الأيسر: متابعة حالة الطلب لحظياً -->
+    <aside class="lg:col-span-5 space-y-4">
+      <div class="bg-white rounded-2xl border border-orange-200 p-5 shadow-2xs space-y-4 sticky top-24">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-extrabold text-gray-900">تتبع الطلب لحظياً</h2>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+            Firestore Live
+          </span>
+        </div>
+
+        <div class="flex gap-2">
+          <input
+            id="track-order-id-input"
+            type="text"
+            placeholder="أدخل رقم الطلب للمتابعة"
+            class="flex-1 px-3 py-2 rounded-xl border border-orange-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+          <button
+            id="track-order-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-orange-100 text-orange-800 text-xs sm:text-sm font-bold hover:bg-orange-200 transition cursor-pointer"
+          >
+            تتبع
+          </button>
+        </div>
+
+        <div id="live-tracker-box" class="rounded-2xl border border-orange-100 bg-orange-50/40 p-4 text-sm text-gray-600 space-y-2">
+          <p class="font-semibold text-gray-800">لا يوجد طلب نشط معروض حالياً</p>
+          <p class="text-xs text-gray-500">
+            بمجرد إرسال طلبك سيظهر هنا تحديث فوري عند قبول المطعم، وتجهيز الطلب، وقبول كابتن برق، وحتى التسليم.
+          </p>
+        </div>
       </div>
-    </div>
+    </aside>
 
-    <div class="card" id="storesSection" style="display: none;">
-      <button class="secondary-btn" onclick="backToHome()">→ رجوع للرئيسية</button>
-      <h3 id="storesSectionTitle" style="margin: 4px 0 12px;">المتاجر</h3>
-      <div id="storesList"></div>
-    </div>
+  </main>
 
-    <div class="card" id="productsSection" style="display: none;">
-      <button class="secondary-btn" onclick="backToStores()">→ رجوع للمتاجر</button>
-      <h3 id="selectedStoreTitle" style="margin: 4px 0 4px;"></h3>
-      <div id="selectedStoreMeta" class="store-meta" style="margin-bottom: 10px;"></div>
-      <div id="productsList"></div>
-    </div>
+  <script type="module">
+    import {
+      createOrder,
+      listenToSingleOrder
+    } from "./firebase-sync.js";
 
-    <div class="card" id="orderBox" style="display: none;">
-      <h3 id="orderTitle" style="margin-top: 0;">سلة الطلب</h3>
-      <div id="cartSummary"></div>
+    const DELIVERY_FEE = 20;
 
-      <label for="phoneInput">رقم الهاتف للتواصل</label>
-      <input id="phoneInput" type="tel" placeholder="مثال: 010xxxxxxxx" />
-
-      <label for="landmarkInput">العنوان بالتفصيل / أقرب علامة مميزة</label>
-      <input id="landmarkInput" type="text" placeholder="مثال: شارع الجيش بجوار كذا" />
-
-      <label for="detailsInput">ملاحظات إضافية</label>
-      <textarea id="detailsInput" rows="2" placeholder="أي تعليمات للتوصيل أو تحضير الطلب..."></textarea>
-
-      <label for="paymentSelect">طريقة الدفع</label>
-      <select id="paymentSelect">
-        <option value="كاش عند الاستلام">كاش عند الاستلام</option>
-        <option value="فودافون كاش">فودافون كاش</option>
-        <option value="إنستاباي">إنستاباي</option>
-      </select>
-
-      <button class="submit-btn" onclick="confirmOrder()">إرسال الطلب الآن</button>
-      <div class="result" id="resultBox"></div>
-    </div>
-  </div>
-
-  <script>
-    const BASE_FEE = 20;
-    const PER_KM_RATE = 3;
-
-    const stores = [
-      {
-        id: 1,
-        name: "مشويات دكرنس",
-        category: "مطاعم",
-        eta: "25 - 35 دقيقة",
-        products: [
-          { name: "نصف فرخة مشوية + أرز", price: 140 },
-          { name: "ساندوتش كفتة", price: 45 },
-          { name: "وجبة طرب مشوي", price: 160 }
-        ]
-      },
-      {
-        id: 2,
-        name: "كشري التحرير",
-        category: "مطاعم",
-        eta: "20 - 30 دقيقة",
-        products: [
-          { name: "علبة كشري كبير", price: 40 },
-          { name: "طاجن مكرونة لحمة", price: 55 }
-        ]
-      },
-      {
-        id: 3,
-        name: "صيدلية الشفاء",
-        category: "صيدليات",
-        eta: "15 - 25 دقيقة",
-        products: [
-          { name: "بنادول أدفانس", price: 42 },
-          { name: "فيتامين سي فوار", price: 35 }
-        ]
-      },
-      {
-        id: 4,
-        name: "سوبر ماركت الخير",
-        category: "سوبر ماركت",
-        eta: "20 - 30 دقيقة",
-        products: [
-          { name: "كرتونة بيض", price: 165 },
-          { name: "لبن جهينة 1 لتر", price: 44 },
-          { name: "زيت طعام 1 لتر", price: 78 }
-        ]
-      },
-      {
-        id: 5,
-        name: "عطور البركة",
-        category: "عطور",
-        eta: "25 - 40 دقيقة",
-        products: [
-          { name: "زجاجة عطر شرقي 50 مل", price: 220 },
-          { name: "معطر جسم ومفارش", price: 95 }
-        ]
-      },
-      {
-        id: 6,
-        name: "دار العطور الحديثة",
-        category: "عطور",
-        eta: "25 - 40 دقيقة",
-        products: [
-          { name: "تركيب عطر خاص 100 مل", price: 280 },
-          { name: "مسك أبيض أصلي", price: 110 }
-        ]
-      }
+    const catalog = [
+      { id: "meal-1", name: "وجبة فراخ مقرمشة", price: 145, desc: "قطعتان فراخ + بطاطس + ثومية + خبز" },
+      { id: "meal-2", name: "ساندويتش برجر دبل", price: 110, desc: "لحم بقري متبل + شيدر + صوص مميز" },
+      { id: "meal-3", name: "مكرونة نجرسكو فرن", price: 95, desc: "مكرونة قلم + قطع دجاج + بشاميل وجبن" },
+      { id: "meal-4", name: "كريب شاورما دجاج", price: 85, desc: "شاورما متبلة + موتزاريلا + بطاطس" }
     ];
 
-    let currentStore = null;
-    let cart = []; // { name, price, qty }
+    let cart = [];
+    let unsubscribeOrder = null;
 
-    function getCurrentPricing() {
-      const sel = document.getElementById("areaSelect");
-      const opt = sel.options[sel.selectedIndex];
-      const isOutside = opt.getAttribute("data-outside") === "true";
-      const km = isOutside ? (parseFloat(document.getElementById("kmInput").value) || 0) : 0;
-      const totalFee = isOutside ? (BASE_FEE + km * PER_KM_RATE) : BASE_FEE;
-      return { areaName: opt.value, isOutside, km, totalFee };
+    const vendorSelect = document.getElementById("vendor-select");
+    const deliveryAreaInput = document.getElementById("delivery-area-input");
+    const catalogContainer = document.getElementById("catalog-container");
+    const cartItemsList = document.getElementById("cart-items-list");
+    const subtotalText = document.getElementById("subtotal-text");
+    const deliveryFeeText = document.getElementById("delivery-fee-text");
+    const grandTotalText = document.getElementById("grand-total-text");
+    const orderForm = document.getElementById("order-form");
+    const submitOrderBtn = document.getElementById("submit-order-btn");
+    const trackIdInput = document.getElementById("track-order-id-input");
+    const trackOrderBtn = document.getElementById("track-order-btn");
+    const liveTrackerBox = document.getElementById("live-tracker-box");
+
+    function getStatusInfo(status) {
+      const steps = {
+        pending_vendor: { step: 1, label: "بانتظار تأكيد المطعم", badge: "bg-amber-100 text-amber-800" },
+        preparing: { step: 2, label: "المطعم يجهز طلبك الآن", badge: "bg-orange-100 text-orange-800" },
+        ready_for_captain: { step: 3, label: "الطلب جاهز — جاري إسناده لكابتن برق", badge: "bg-sky-100 text-sky-800" },
+        accepted: { step: 4, label: "قبل كابتن برق الطلب ومتجه للمطعم", badge: "bg-blue-100 text-blue-800" },
+        picked_up: { step: 5, label: "استلم كابتن برق الطلب من المطعم", badge: "bg-indigo-100 text-indigo-800" },
+        on_the_way: { step: 6, label: "كابتن برق في طريقه إليك في دكرنس", badge: "bg-purple-100 text-purple-800" },
+        delivered: { step: 7, label: "تم توصيل طلبك بنجاح", badge: "bg-green-100 text-green-800" },
+        rejected: { step: 0, label: "اعتذر المطعم عن تنفيذ الطلب", badge: "bg-red-100 text-red-800" }
+      };
+      return steps[status] || { step: 1, label: status || "قيد المتابعة", badge: "bg-gray-100 text-gray-800" };
     }
 
-    function updateArea() {
-      const sel = document.getElementById("areaSelect");
-      const opt = sel.options[sel.selectedIndex];
-      const isOutside = opt.getAttribute("data-outside") === "true";
-      const kmBox = document.getElementById("kmBox");
-      if (isOutside) {
-        kmBox.style.display = "block";
-        document.getElementById("kmInput").value = opt.getAttribute("data-km") || 1;
-      } else {
-        kmBox.style.display = "none";
-      }
-      recalculateFee();
-    }
-
-    function recalculateFee() {
-      const pricing = getCurrentPricing();
-      document.getElementById("areaText").textContent = "التوصيل إلى: " + pricing.areaName;
-      document.getElementById("feeText").textContent = pricing.isOutside
-        ? "التوصيل: " + pricing.totalFee + " ج (" + pricing.km + " كم × 3 ج)"
-        : "التوصيل: 20 ج داخل دكرنس";
-      renderCart();
-    }
-
-    function renderStoreCard(store) {
-      const div = document.createElement("div");
-      div.className = "store-item";
-      div.innerHTML = `
-        <div>
-          <strong>${store.name}</strong>
-          <div class="store-meta">${store.category} • وصول خلال ${store.eta}</div>
-        </div>
-        <span class="badge">${store.products.length} أصناف</span>
-      `;
-      div.onclick = () => openStore(store);
-      return div;
-    }
-
-    function renderPopularStores() {
-      const box = document.getElementById("popularStoresList");
-      box.innerHTML = "";
-      stores.slice(0, 4).forEach(s => box.appendChild(renderStoreCard(s)));
-    }
-
-    function selectCategory(cat) {
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("productsSection").style.display = "none";
-      document.getElementById("orderBox").style.display = "none";
-      document.getElementById("storesSection").style.display = "block";
-      document.getElementById("storesSectionTitle").textContent = "قسم " + cat;
-
-      const listDiv = document.getElementById("storesList");
-      listDiv.innerHTML = "";
-      const filtered = stores.filter(s => s.category === cat);
-      filtered.forEach(store => listDiv.appendChild(renderStoreCard(store)));
-    }
-
-    function handleSearch() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      if (!q) {
-        backToHome();
-        return;
-      }
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("productsSection").style.display = "none";
-      document.getElementById("orderBox").style.display = "none";
-      document.getElementById("storesSection").style.display = "block";
-      document.getElementById("storesSectionTitle").textContent = "نتائج البحث عن: " + q;
-
-      const listDiv = document.getElementById("storesList");
-      listDiv.innerHTML = "";
-      const matched = stores.filter(s =>
-        s.name.toLowerCase().includes(q) ||
-        s.category.toLowerCase().includes(q) ||
-        s.products.some(p => p.name.toLowerCase().includes(q))
-      );
-
-      if (matched.length === 0) {
-        listDiv.innerHTML = "<p style='color:#64748b;font-size:13px;'>لا توجد نتائج مطابقة حالياً.</p>";
-        return;
-      }
-      matched.forEach(store => listDiv.appendChild(renderStoreCard(store)));
-    }
-
-    function openStore(store) {
-      currentStore = store;
-      cart = [];
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("storesSection").style.display = "none";
-      document.getElementById("productsSection").style.display = "block";
-      document.getElementById("selectedStoreTitle").textContent = store.name;
-      document.getElementById("selectedStoreMeta").textContent = store.category + " • وصول خلال " + store.eta;
-      document.getElementById("orderBox").style.display = "block";
-      document.getElementById("orderTitle").textContent = "سلتك من " + store.name;
-      document.getElementById("resultBox").style.display = "none";
-
-      const prodDiv = document.getElementById("productsList");
-      prodDiv.innerHTML = "";
-
-      store.products.forEach((prod, idx) => {
-        const row = document.createElement("div");
-        row.className = "product-row";
-        row.innerHTML = `
+    function renderCatalog() {
+      catalogContainer.innerHTML = catalog.map((item) => `
+        <div class="rounded-2xl border border-orange-200 p-3.5 flex flex-col justify-between gap-3 bg-orange-50/20">
           <div>
-            <strong>${prod.name}</strong><br>
-            <span style="color:#ff6b00;font-weight:bold;font-size:13px;">${prod.price} جنيه</span>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-sm text-gray-900">${item.name}</h3>
+              <span class="text-sm font-extrabold text-orange-600">${item.price} ج.م</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">${item.desc}</p>
           </div>
-          <button class="add-prod-btn" onclick="addToCart(${idx})">+ أضف للسلة</button>
-        `;
-        prodDiv.appendChild(row);
-      });
-
-      renderCart();
-    }
-
-    function addToCart(prodIndex) {
-      const prod = currentStore.products[prodIndex];
-      const existing = cart.find(item => item.name === prod.name);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ name: prod.name, price: prod.price, qty: 1 });
-      }
-      renderCart();
-    }
-
-    function changeQty(name, delta) {
-      const idx = cart.findIndex(item => item.name === name);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
-      renderCart();
+          <button
+            type="button"
+            data-add-item="${item.id}"
+            class="w-full py-2 rounded-xl bg-white border border-orange-300 text-orange-700 text-xs font-extrabold hover:bg-orange-600 hover:text-white transition cursor-pointer"
+          >
+            + إضافة للسلة
+          </button>
+        </div>
+      `).join("");
     }
 
     function renderCart() {
-      const cartDiv = document.getElementById("cartSummary");
-      if (!currentStore) {
-        cartDiv.innerHTML = "";
-        return;
+      if (!cart.length) {
+        cartItemsList.innerHTML = `<p class="text-gray-500 text-xs">السلة فارغة — اختر صنفاً من القائمة أعلاه.</p>`;
+      } else {
+        cartItemsList.innerHTML = cart.map((item) => `
+          <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-orange-100">
+            <span class="font-bold text-gray-800">${item.name} × ${item.qty}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-orange-700">${item.price * item.qty} ج.م</span>
+              <button type="button" data-remove-item="${item.id}" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">حذف</button>
+            </div>
+          </div>
+        `).join("");
       }
-      const pricing = getCurrentPricing();
-      if (cart.length === 0) {
-        cartDiv.innerHTML = "<div class='cart-box'>اختر الأصناف من القائمة أو اكتب طلبك في الملاحظات.</div>";
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const total = subtotal + (cart.length ? DELIVERY_FEE : DELIVERY_FEE);
+
+      subtotalText.textContent = `${subtotal} ج.م`;
+      deliveryFeeText.textContent = `${DELIVERY_FEE} ج.م`;
+      grandTotalText.textContent = `${total} ج.م`;
+    }
+
+    function startTrackingOrder(orderId) {
+      const cleanedId = (orderId || "").trim();
+      if (!cleanedId) return;
+
+      if (typeof unsubscribeOrder === "function") {
+        unsubscribeOrder();
+      }
+
+      trackIdInput.value = cleanedId;
+      localStorage.setItem("barq_last_order_id", cleanedId);
+
+      liveTrackerBox.innerHTML = `
+        <p class="text-xs font-bold text-orange-700">جاري الاتصال بمتابعة الطلب #${cleanedId.slice(-6).toUpperCase()}...</p>
+      `;
+
+      unsubscribeOrder = listenToSingleOrder(cleanedId, (order) => {
+        const info = getStatusInfo(order.status);
+        const progressPercent = order.status === "rejected" ? 100 : Math.round((info.step / 7) * 100);
+        const itemsText = Array.isArray(order.items) && order.items.length
+          ? order.items.map((i) => `${i.name} × ${i.qty || 1}`).join(" ، ")
+          : "";
+
+        liveTrackerBox.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-gray-400">رقم الطلب: #${String(order.id).slice(-6).toUpperCase()}</span>
+              <h3 class="font-extrabold text-gray-900 text-base">${order.vendorName || "مطعم برق إكسبريس"}</h3>
+              <p class="text-xs text-gray-500">التوصيل إلى: ${order.deliveryArea || "دكرنس"}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${info.badge}">${info.label}</span>
+          </div>
+
+          <div class="w-full h-2.5 bg-orange-100 rounded-full overflow-hidden">
+            <div class="h-full bg-orange-600 transition-all duration-300" style="width: ${progressPercent}%"></div>
+          </div>
+
+          ${itemsText ? `<p class="text-xs text-gray-700 bg-white p-2.5 rounded-xl border border-orange-100">${itemsText}</p>` : ""}
+
+          ${order.captainName ? `
+            <p class="text-xs font-bold text-indigo-800 bg-indigo-50 px-3 py-2 rounded-xl">
+              🏍️ الكابتن المسؤول: ${order.captainName}
+            </p>
+          ` : ""}
+
+          <div class="flex items-center justify-between text-xs font-extrabold text-gray-800 pt-1">
+            <span>الإجمالي: ${Number(order.orderTotal || 0)} ج.م</span>
+            <span>التوصيل: ${Number(order.deliveryFee || DELIVERY_FEE)} ج.م</span>
+          </div>
+        `;
+      });
+    }
+
+    catalogContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-add-item]");
+      if (!btn) return;
+      const item = catalog.find((c) => c.id === btn.dataset.addItem);
+      if (!item) return;
+
+      const existing = cart.find((c) => c.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+      renderCart();
+    });
+
+    cartItemsList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-remove-item]");
+      if (!btn) return;
+      cart = cart.filter((c) => c.id !== btn.dataset.removeItem);
+      renderCart();
+    });
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cart.length) {
+        alert("من فضلك أضف صنفاً واحداً على الأقل إلى السلة قبل إرسال الطلب.");
         return;
       }
 
-      const itemsHtml = cart.map(item => `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span>${item.name} — <strong>${item.price * item.qty} ج</strong></span>
-          <div class="qty-controls
+      const selectedOption = vendorSelect.options[vendorSelect.selectedIndex];
+      const vendorName = vendorSelect.value;
+      const category = selectedOption?.dataset.category || "مطاعم";
+      const pickupArea = selectedOption?.dataset.pickup || "مدينة دكرنس";
+      const deliveryArea = (deliveryAreaInput.value || "دكرنس").trim();
+      const customerName = document.getElementById("customer-name").value.trim();
+      const customerPhone = document.getElementById("customer-phone").value.trim();
+      const paymentMethod = document.getElementById("payment-method").value;
+      const notes = document.getElementById("order-notes").value.trim();
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const orderTotal = subtotal + DELIVERY_FEE;
+
+      submitOrderBtn.disabled = true;
+      submitOrderBtn.textContent = "جاري إرسال طلبك...";
+
+      try {
+        const orderId = await createOrder({
+          category,
+          vendorName,
+          pickupArea,
+          deliveryArea,
+          customerName,
+          customerPhone,
+          items: cart.map(({ name, qty, price }) => ({ name, qty, price })),
+          orderTotal,
+          deliveryFee: DELIVERY_FEE,
+          paymentMethod,
+          notes
+        });
+
+        cart = [];
+        renderCart();
+        document.getElementById("order-notes").value = "";
+        startTrackingOrder(orderId);
+      } catch (err) {
+        console.error("خطأ أثناء إنشاء الطلب:", err);
+        alert("تعذر إرسال الطلب، تحقق من اتصال الإنترنت وإعدادات Firestore.");
+      } finally {
+        submitOrderBtn.disabled = false;
+        submitOrderBtn.textContent = "إرسال الطلب الآن إلى برق إكسبريس";
+      }
+    });
+
+    trackOrderBtn.addEventListener("click", () => {
+      startTrackingOrder(trackIdInput.value);
+    });
+
+    renderCatalog();
+    renderCart();
+
+    const savedOrderId = localStorage.getItem("barq_last_order_id");
+    if (savedOrderId) {
+      startTrackingOrder(savedOrderId);
+    }
+  </script>
+</body>
+</html>
